@@ -13,6 +13,7 @@ import {
 } from "../ledger";
 import { verifyWorkspaceFiscalIntegrity } from "../crypto-seal";
 import {
+  DEFAULT_LICENSE_SECRET,
   DEMO_INSPECTION_AGENCY_KEY,
   DEMO_INSPECTION_PRO_KEY,
   getLicenseCapabilities,
@@ -270,9 +271,13 @@ describe("KasaOS v1.0 Core Engine — Outflows, Draws, License, Auth & Demo Guar
     const escalated = proKey.replace(/^KASA-PRO-/, "KASA-AGENCY-");
     expect(verifyLicenseKey(escalated, "unit-test-secret-99").valid).toBe(false);
 
-    // Verify built-in demo inspection keys and COMMUNITY capabilities
-    expect(verifyLicenseKey(DEMO_INSPECTION_PRO_KEY).valid).toBe(true);
-    expect(verifyLicenseKey(DEMO_INSPECTION_AGENCY_KEY).tier).toBe("AGENCY");
+    // Verify built-in demo inspection keys (minted with DEFAULT_LICENSE_SECRET) and COMMUNITY capabilities
+    expect(
+      verifyLicenseKey(DEMO_INSPECTION_PRO_KEY, DEFAULT_LICENSE_SECRET).valid
+    ).toBe(true);
+    expect(
+      verifyLicenseKey(DEMO_INSPECTION_AGENCY_KEY, DEFAULT_LICENSE_SECRET).tier
+    ).toBe("AGENCY");
     expect(getLicenseCapabilities("COMMUNITY")).toEqual({
       tier: "COMMUNITY",
       hidePoweredBy: false,
