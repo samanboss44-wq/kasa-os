@@ -1,0 +1,316 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Workspace {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  defaultCurrency String   @default("USD") // "USD" | "EUR" | "GBP" | "AED" | "IRT"
+  defaultLocale   String   @default("en") // "en" | "fa" | "ar" | "es"
+  taxLabel        String   @default("VAT") // "VAT" | "Sales Tax" | "GST"
+  taxId           String?
+  address         String?
+  phone           String?
+  email           String?
+  logoUrl         String?
+  accentColor     String   @default("#10b981")
+  invoiceTheme    String   @default("EDITORIAL") // "EDITORIAL" | "MINIMAL" | "THERMAL"
+  loyaltyRate     Int       @default(5) // points per 100 major units
+  nextDocNumber   Int       @default(1001)
+  licenseTier     String    @default("COMMUNITY") // "COMMUNITY" | "PRO" | "AGENCY"
+  licenseKey      String?
+  licensedTo      String?
+  lastDemoResetAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  taxRules       TaxRule[]
+  items          Item[]
+  contacts       Contact[]
+  documents      Document[]
+  payments       Payment[]
+  ledgerAccounts LedgerAccount[]
+  journalEntries JournalEntry[]
+  shiftSessions  ShiftSession[]
+  auditEvents    AuditEvent[]
+  users          User[]
+  partners       Partner[]
+  outflows       Outflow[]
+}
+
+model TaxRule {
+  id          String  @id @default(cuid())
+  workspaceId String
+  name        String
+  rate        Float
+  isCompound  Boolean @default(false)
+  isDefault   Boolean @default(false)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  items     Item[]
+
+  @@index([workspaceId])
+}
+
+model Item {
+  id                String   @id @default(cuid())
+  workspaceId       String
+  type              String   @default("PRODUCT") // "PRODUCT" | "SERVICE"
+  name              String
+  sku               String?
+  barcode           String?
+  category          String?
+  unit              String   @default("pcs")
+  costMinor         Int      @default(0)
+  priceMinor        Int      @default(0)
+  trackStock        Boolean  @default(false)
+  stockQty          Float    @default(0)
+  lowStockThreshold Float    @default(5)
+  taxRuleId         String?
+  isFavorite        Boolean  @default(false)
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  workspace     Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  taxRule       TaxRule?       @relation(fields: [taxRuleId], references: [id], onDelete: SetNull)
+  documentLines DocumentLine[]
+
+  @@index([workspaceId])
+  @@index([workspaceId, sku])
+  @@index([workspaceId, barcode])
+}
+
+model Contact {
+  id            String   @id @default(cuid())
+  workspaceId   String
+  type          String   @default("CUSTOMER") // "CUSTOMER" | "VENDOR"
+  name          String
+  company       String?
+  email         String?
+  phone         String?
+  taxNumber     String?
+  balanceMinor  Int      @default(0)
+  loyaltyPoints Int      @default(0)
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  workspace Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  documents Document[]
+  payments  Payment[]
+  outflows  Outflow[]
+
+  @@index([workspaceId])
+}
+
+model Document {
+  id                String    @id @default(cuid())
+  workspaceId       String
+  number            String
+  docType           String    @default("INVOICE") // "INVOICE" | "QUOTE" | "RECURRING" | "RETURN"
+  status            String    @default("OPEN") // "DRAFT" | "OPEN" | "PAID" | "PARTIAL" | "VOID"
+  currency          String    @default("USD")
+  contactId         String?
+  customerName      String?
+  subtotalMinor     Int
+  discountMinor     Int       @default(0)
+  taxMinor          Int       @default(0)
+  totalMinor        Int
+  paidMinor         Int       @default(0)
+  publicToken       String    @unique @default(cuid())
+  recurringInterval String? // "MONTHLY" | "WEEKLY"
+  nextRunDate       DateTime?
+  notes             String?
+  issuedAt          DateTime  @default(now())
+  dueAt             DateTime?
+
+  workspace Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  contact   Contact?       @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  lines     DocumentLine[]
+  payments  Payment[]
+
+  @@unique([workspaceId, number])
+  @@index([workspaceId, docType, status])
+}
+
+model DocumentLine {
+  id             String  @id @default(cuid())
+  documentId     String
+  itemId         String?
+  title          String
+  unit           String  @default("pcs")
+  qty            Float
+  returnedQty    Float   @default(0)
+  unitPriceMinor Int
+  unitCostMinor  Int     @default(0)
+  discountMinor  Int     @default(0)
+  taxRate        Float   @default(0)
+  taxMinor       Int     @default(0)
+  lineTotalMinor Int
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  item     Item?    @relation(fields: [itemId], references: [id], onDelete: SetNull)
+
+  @@index([documentId])
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  workspaceId String
+  documentId  String?
+  contactId   String?
+  method      String // "CARD" | "CASH" | "BANK" | "ONLINE_PORTAL"
+  amountMinor Int
+  currency    String
+  reference   String?
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  document  Document? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  contact   Contact?  @relation(fields: [contactId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId])
+  @@index([documentId])
+}
+
+model LedgerAccount {
+  id          String  @id @default(cuid())
+  workspaceId String
+  code        String
+  name        String
+  category    String // "ASSET" | "LIABILITY" | "EQUITY" | "REVENUE" | "EXPENSE"
+  isSystem    Boolean @default(true)
+
+  workspace    Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  journalLines JournalLine[]
+
+  @@unique([workspaceId, code])
+  @@index([workspaceId, category])
+}
+
+model JournalEntry {
+  id          String        @id @default(cuid())
+  workspaceId String
+  entryNumber Int
+  date        DateTime      @default(now())
+  memo        String
+  sourceType  String // "INVOICE" | "PAYMENT" | "RETURN" | "EXPENSE" | "PURCHASE" | "PARTNER_DRAW" | "MANUAL"
+  sourceId    String?
+  lines       JournalLine[]
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, entryNumber])
+  @@index([workspaceId, sourceType, sourceId])
+}
+
+model JournalLine {
+  id             String  @id @default(cuid())
+  journalEntryId String
+  accountId      String
+  debitMinor     Int     @default(0)
+  creditMinor    Int     @default(0)
+  note           String?
+
+  journalEntry JournalEntry  @relation(fields: [journalEntryId], references: [id], onDelete: Cascade)
+  account      LedgerAccount @relation(fields: [accountId], references: [id], onDelete: Restrict)
+
+  @@index([journalEntryId])
+  @@index([accountId])
+}
+
+model ShiftSession {
+  id                String   @id @default(cuid())
+  workspaceId       String
+  closedAt          DateTime @default(now())
+  operatorName      String
+  expectedCashMinor Int
+  countedCashMinor  Int
+  varianceMinor     Int
+  expectedCardMinor Int
+  countedCardMinor  Int
+  cardVarianceMinor Int
+  notes             String?
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, closedAt])
+}
+
+model AuditEvent {
+  id          String   @id @default(cuid())
+  workspaceId String
+  actor       String
+  action      String
+  severity    String   @default("INFO") // "INFO" | "WARN" | "CRITICAL"
+  summary     String
+  metaJson    String?
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+}
+
+model User {
+  id           String   @id @default(cuid())
+  workspaceId  String
+  email        String
+  name         String
+  role         String   @default("OWNER") // "OWNER" | "CASHIER" | "ACCOUNTANT"
+  passwordHash String
+  pinCode      String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, email])
+  @@index([workspaceId])
+}
+
+model Partner {
+  id          String   @id @default(cuid())
+  workspaceId String
+  name        String
+  roleTitle   String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  outflows  Outflow[]
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId])
+}
+
+model Outflow {
+  id             String   @id @default(cuid())
+  workspaceId    String
+  kind           String // "PURCHASE" | "EXPENSE" | "PARTNER_DRAW"
+  category       String?
+  title          String
+  amountMinor    Int
+  paidMinor      Int      @default(0)
+  currency       String   @default("USD")
+  paymentMethod  String   @default("CASH") // "CASH" | "BANK" | "CREDIT"
+  partnerId      String?
+  contactId      String?
+  journalEntryId String?
+  occurredAt     DateTime @default(now())
+  notes          String?
+  linesJson      String?
+  createdAt      DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  partner   Partner?  @relation(fields: [partnerId], references: [id], onDelete: SetNull)
+  contact   Contact?  @relation(fields: [contactId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, kind, occurredAt])
+}

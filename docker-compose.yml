@@ -1,0 +1,41 @@
+services:
+  kasa-os:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kasa-os
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3100}:3100"
+    environment:
+      NODE_ENV: production
+      PORT: "3100"
+      HOSTNAME: "0.0.0.0"
+      DATABASE_URL: "file:/app/data/kasa.db"
+      KASA_AUTH_SECRET: "${KASA_AUTH_SECRET:-kasa-local-change-me-in-production-32b}"
+      KASA_LICENSE_SECRET: "${KASA_LICENSE_SECRET:-kasa-local-license-hmac-secret-32b}"
+      # Set KASA_DEMO_MODE="true" ONLY for public auto-resetting sandboxes (resets every 60m)
+      KASA_DEMO_MODE: "${KASA_DEMO_MODE:-false}"
+      # Set KASA_AUTH_STRICT="true" in internet-facing private production deployments
+      KASA_AUTH_STRICT: "${KASA_AUTH_STRICT:-false}"
+      NEXT_PUBLIC_CHECKOUT_PRO_URL: "${NEXT_PUBLIC_CHECKOUT_PRO_URL:-}"
+      NEXT_PUBLIC_CHECKOUT_AGENCY_URL: "${NEXT_PUBLIC_CHECKOUT_AGENCY_URL:-}"
+      NEXT_PUBLIC_CHECKOUT_CLOUD_URL: "${NEXT_PUBLIC_CHECKOUT_CLOUD_URL:-}"
+      POLAR_WEBHOOK_SECRET: "${POLAR_WEBHOOK_SECRET:-}"
+      PADDLE_WEBHOOK_SECRET: "${PADDLE_WEBHOOK_SECRET:-}"
+    volumes:
+      - kasa_data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget --no-verbose --tries=1 --spider http://127.0.0.1:3100/api/health || wget --no-verbose --tries=1 --spider http://127.0.0.1:3100/launch || exit 1",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+volumes:
+  kasa_data:
+    driver: local

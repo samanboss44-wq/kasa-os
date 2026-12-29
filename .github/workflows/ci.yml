@@ -1,0 +1,57 @@
+name: KasaOS CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Ledger Tests & Next.js Build
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "file:./ci-kasa.db"
+      KASA_AUTH_SECRET: "ci-ephemeral-auth-secret-32-bytes-minimum"
+      KASA_LICENSE_SECRET: "ci-ephemeral-license-hmac-secret-32-bytes"
+      KASA_DEMO_MODE: "true"
+      KASA_AUTH_STRICT: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
+      - name: Push Prisma SQLite schema
+        run: npx prisma db push
+
+      - name: Seed verification dataset
+        run: pnpm db:seed
+
+      - name: Run strict TypeScript check
+        run: pnpm typecheck
+
+      - name: Run Vitest unit & ledger invariant tests
+        run: pnpm test
+
+      - name: Build production Next.js bundle
+        run: pnpm build

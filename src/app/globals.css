@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* Light Surface Hierarchy (Linear / Stripe / Mercury / Square inspired) */
+  --kasa-canvas: #fafafa;
+  --kasa-surface: #ffffff;
+  --kasa-panel: #f4f4f6;
+  --kasa-panel-hover: #ececef;
+  --kasa-border: #e4e4e7;
+  --kasa-border-strong: #d4d4d8;
+
+  /* Typography Ink Hierarchy */
+  --kasa-fg: #09090b;
+  --kasa-fg-muted: #52525b;
+  --kasa-fg-subtle: #71717a;
+
+  /* Signature Electric Emerald-Teal & Accountant Lens Indigo-Slate */
+  --kasa-accent: #10b981;
+  --kasa-accent-strong: #059669;
+  --kasa-accent-soft: rgba(16, 185, 129, 0.1);
+  --kasa-ledger: #6366f1;
+  --kasa-ledger-strong: #4f46e5;
+  --kasa-ledger-soft: rgba(99, 102, 241, 0.1);
+
+  /* Crisp Fintech Elevation */
+  --kasa-shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04), 0 0 0 1px rgba(9, 9, 11, 0.01);
+  --kasa-shadow-elevated: 0 10px 28px -6px rgba(9, 9, 11, 0.09), 0 2px 6px -2px rgba(9, 9, 11, 0.05);
+  --kasa-shadow-omnibar: 0 20px 50px -12px rgba(9, 9, 11, 0.18), 0 0 0 1px rgba(16, 185, 129, 0.22);
+}
+
+.dark {
+  color-scheme: dark;
+  /* Dark Surface Hierarchy */
+  --kasa-canvas: #09090b;
+  --kasa-surface: #111114;
+  --kasa-panel: #18181c;
+  --kasa-panel-hover: #212127;
+  --kasa-border: #27272a;
+  --kasa-border-strong: #3f3f46;
+
+  /* Typography Ink Hierarchy */
+  --kasa-fg: #fafafa;
+  --kasa-fg-muted: #a1a1aa;
+  --kasa-fg-subtle: #71717a;
+
+  /* Signature Accents in Dark Mode */
+  --kasa-accent: #10b981;
+  --kasa-accent-strong: #059669;
+  --kasa-accent-soft: rgba(16, 185, 129, 0.14);
+  --kasa-ledger: #6366f1;
+  --kasa-ledger-strong: #818cf8;
+  --kasa-ledger-soft: rgba(99, 102, 241, 0.15);
+
+  /* Crisp Dark Elevation */
+  --kasa-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.36);
+  --kasa-shadow-elevated: 0 16px 36px -8px rgba(0, 0, 0, 0.55);
+  --kasa-shadow-omnibar: 0 24px 60px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(16, 185, 129, 0.28);
+}
+
+@layer base {
+  * {
+    border-color: var(--kasa-border);
+  }
+
+  html,
+  body {
+    background-color: var(--kasa-canvas);
+    color: var(--kasa-fg);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Vazirmatn", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  [dir="rtl"],
+  html[lang="fa"] body,
+  html[lang="ar"] body {
+    font-family: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .kasa-card {
+    background-color: var(--kasa-surface);
+    border: 1px solid var(--kasa-border);
+    border-radius: 0.75rem;
+    box-shadow: var(--kasa-shadow-card);
+  }
+
+  .kasa-panel {
+    background-color: var(--kasa-panel);
+    border: 1px solid var(--kasa-border);
+    border-radius: 0.625rem;
+  }
+
+  .kasa-hairline {
+    border-color: var(--kasa-border);
+    border-width: 1px;
+  }
+
+  .kasa-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding: 0 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--kasa-fg-muted);
+    background-color: var(--kasa-panel);
+    border: 1px solid var(--kasa-border-strong);
+    border-bottom-width: 2px;
+    border-radius: 0.375rem;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 1;
+  }
+}
+
+/* Precision Print Rules: Editorial / Minimal A4 & 80mm Thermal Receipt */
+@media print {
+  :root,
+  .dark {
+    --kasa-canvas: #ffffff !important;
+    --kasa-surface: #ffffff !important;
+    --kasa-panel: #f8f8f9 !important;
+    --kasa-border: #d4d4d8 !important;
+    --kasa-fg: #09090b !important;
+    --kasa-fg-muted: #3f3f46 !important;
+    --kasa-fg-subtle: #52525b !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  [data-no-print="true"] {
+    display: none !important;
+  }
+
+  .kasa-card {
+    box-shadow: none !important;
+    border-color: #d4d4d8 !important;
+    break-inside: avoid;
+  }
+
+  .print-thermal {
+    width: 80mm !important;
+    max-width: 80mm !important;
+    margin: 0 auto !important;
+    padding: 4mm !important;
+    font-size: 11px !important;
+  }
+}

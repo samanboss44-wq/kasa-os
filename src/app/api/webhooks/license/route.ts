@@ -1,0 +1,298 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { NextResponse } from "next/server";
+import { issueLicenseKey, type PaidLicenseTier } from "@/lib/license";
+import { ApiHttpError, handleApiError } from "../../_helpers";
+
+export const dynamic = "force-dynamic";
+
+function safeCompare(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, "utf8");
+  const bufB = Buffer.from(b, "utf8");
+  return bufA.length === bufB.length && timingSafeEqual(bufA, bufB);
+}
+
+function verifyPolarHmac(
+  request: Request,
+  rawBody: string,
+  secret: string
+): boolean {
+  const sigHeader =
+    request.headers.get("x-polar-signature") ??
+    request.headers.get("webhook-signature") ??
+    request.headers.get("x-webhook-signature");
+
+  if (!sigHeader) return false;
+
+  const trimmedHeader = sigHeader.trim();
+  const strippedHexOrB64 = trimmedHeader.replace(/^sha256=/i, "");
+
+  // 1. Direct HMAC-SHA256 over rawBody (hex or base64)
+  const expectedHex = createHmac("sha256", secret)
+    .update(rawBody, "utf8")
+    .digest("hex");
+  const expectedB64 = createHmac("sha256", secret)
+    .update(rawBody, "utf8")
+    .digest("base64");
+
+  if (
+    safeCompare(strippedHexOrB64.toLowerCase(), expectedHex.toLowerCase()) ||
+    safeCompare(strippedHexOrB64, expectedB64)
+  ) {
+    return true;
+  }
+
+  // 2. Standard Webhooks format (`webhook-id`, `webhook-timestamp`, `v1,<base64>`)
+  const msgId = request.headers.get("webhook-id");
+  const msgTs = request.headers.get("webhook-timestamp");
+  if (msgId && msgTs) {
+    const signedContent = `${msgId}.${msgTs}.${rawBody}`;
+    const candidateKeys: Buffer[] = [Buffer.from(secret, "utf8")];
+    if (secret.startsWith("whsec_")) {
+      candidateKeys.push(Buffer.from(secret.slice(6), "base64"));
+    } else {
+      try {
+        const decoded = Buffer.from(secret, "base64");
+        if (decoded.length > 0) candidateKeys.push(decoded);
+      } catch {
+        // ignore non-base64 secret
+      }
+    }
+
+    const signatures = trimmedHeader
+      .split(/\s+/)
+      .map((part) => (part.startsWith("v1,") ? part.slice(3) : part));
+
+    for (const key of candidateKeys) {
+      const stdExpectedB64 = createHmac("sha256", key)
+        .update(signedContent, "utf8")
+        .digest("base64");
+      if (signatures.some((candidate) => safeCompare(candidate, stdExpectedB64))) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+function verifyPaddleHmac(
+  request: Request,
+  rawBody: string,
+  secret: string
+): boolean {
+  const sigHeader =
+    request.headers.get("paddle-signature") ??
+    request.headers.get("x-paddle-signature");
+
+  if (!sigHeader) return false;
+
+  const trimmed = sigHeader.trim();
+
+  // 1. Paddle Billing v2 (`ts=1671552777;h1=<hex>`)
+  const parts: Record<string, string[]> = {};
+  for (const segment of trimmed.split(";")) {
+    const eqIdx = segment.indexOf("=");
+    if (eqIdx === -1) continue;
+    const k = segment.slice(0, eqIdx).trim();
+    const v = segment.slice(eqIdx + 1).trim();
+    if (!parts[k]) parts[k] = [];
+    parts[k].push(v);
+  }
+
+  const ts = parts.ts?.[0];
+  const h1List = parts.h1 ?? [];
+  if (ts && h1List.length > 0) {
+    const expectedHex = createHmac("sha256", secret)
+      .update(`${ts}:${rawBody}`, "utf8")
+      .digest("hex")
+      .toLowerCase();
+    if (h1List.some((cand) => safeCompare(cand.toLowerCase(), expectedHex))) {
+      return true;
+    }
+  }
+
+  // 2. Direct HMAC-SHA256 hex over rawBody
+  const stripped = trimmed.replace(/^sha256=/i, "").toLowerCase();
+  const directHex = createHmac("sha256", secret)
+    .update(rawBody, "utf8")
+    .digest("hex")
+    .toLowerCase();
+
+  return safeCompare(stripped, directHex);
+}
+
+function asObj(val: unknown): Record<string, unknown> | null {
+  return val && typeof val === "object" && !Array.isArray(val)
+    ? (val as Record<string, unknown>)
+    : null;
+}
+
+function firstNonEmptyString(...candidates: unknown[]): string | null {
+  for (const c of candidates) {
+    if (typeof c === "string" && c.trim()) {
+      return c.trim();
+    }
+  }
+  return null;
+}
+
+function extractFulfillmentClaims(payload: Record<string, unknown>): {
+  tier: PaidLicenseTier;
+  email: string;
+  orgName: string;
+} {
+  const data = asObj(payload.data);
+  const metadata = asObj(payload.metadata) ?? asObj(data?.metadata);
+  const customData = asObj(payload.custom_data) ?? asObj(data?.custom_data);
+  const customer = asObj(payload.customer) ?? asObj(data?.customer);
+  const user = asObj(payload.user) ?? asObj(data?.user);
+  const billingDetails =
+    asObj(payload.billing_details) ?? asObj(data?.billing_details);
+  const product = asObj(payload.product) ?? asObj(data?.product);
+  const productMeta = asObj(product?.metadata);
+
+  const items = Array.isArray(data?.items) ? data.items : [];
+  const firstItem = asObj(items[0]);
+  const firstItemPrice = asObj(firstItem?.price);
+  const firstItemProduct = asObj(firstItem?.product);
+  const firstItemPriceMeta = asObj(firstItemPrice?.custom_data);
+
+  const email = firstNonEmptyString(
+    payload.email,
+    data?.email,
+    data?.customer_email,
+    customer?.email,
+    user?.email,
+    billingDetails?.email,
+    metadata?.email,
+    customData?.email
+  );
+
+  if (!email) {
+    throw new ApiHttpError(400, "Customer email is required to issue a license.");
+  }
+
+  const explicitTierRaw = firstNonEmptyString(
+    payload.tier,
+    data?.tier,
+    metadata?.tier,
+    customData?.tier,
+    productMeta?.tier,
+    firstItemPriceMeta?.tier
+  );
+
+  let tier: PaidLicenseTier | null = null;
+  if (explicitTierRaw) {
+    const normalized = explicitTierRaw.toUpperCase();
+    if (normalized === "PRO" || normalized === "AGENCY") {
+      tier = normalized;
+    } else {
+      throw new ApiHttpError(
+        400,
+        `Invalid license tier "${explicitTierRaw}". Expected "PRO" or "AGENCY".`
+      );
+    }
+  } else {
+    const productNameHint = firstNonEmptyString(
+      product?.name,
+      firstItemProduct?.name,
+      firstItemPrice?.name,
+      firstItemPrice?.description,
+      data?.product_name
+    );
+    if (productNameHint) {
+      const upper = productNameHint.toUpperCase();
+      if (upper.includes("AGENCY")) tier = "AGENCY";
+      else if (upper.includes("PRO")) tier = "PRO";
+    }
+  }
+
+  if (!tier) {
+    throw new ApiHttpError(
+      400,
+      'License tier ("PRO" or "AGENCY") is required.'
+    );
+  }
+
+  const emailFallbackOrg = email.includes("@")
+    ? email.split("@")[0]
+    : "Studio";
+
+  const orgName =
+    firstNonEmptyString(
+      payload.orgName,
+      payload.org,
+      payload.company,
+      data?.orgName,
+      data?.org,
+      metadata?.orgName,
+      metadata?.org,
+      customData?.orgName,
+      customData?.org,
+      customer?.organization_name,
+      customer?.company,
+      customer?.name,
+      data?.billing_name,
+      user?.name
+    ) ?? emailFallbackOrg;
+
+  return {
+    tier,
+    email: email.toLowerCase(),
+    orgName,
+  };
+}
+
+export async function POST(request: Request) {
+  try {
+    const rawBody = await request.text();
+
+    const polarSecret = process.env.POLAR_WEBHOOK_SECRET?.trim();
+    const paddleSecret = process.env.PADDLE_WEBHOOK_SECRET?.trim();
+
+    if (polarSecret || paddleSecret) {
+      const polarValid = polarSecret
+        ? verifyPolarHmac(request, rawBody, polarSecret)
+        : false;
+      const paddleValid = paddleSecret
+        ? verifyPaddleHmac(request, rawBody, paddleSecret)
+        : false;
+
+      if (!polarValid && !paddleValid) {
+        return NextResponse.json(
+          { error: "Invalid webhook HMAC signature." },
+          { status: 401 }
+        );
+      }
+    }
+
+    if (!rawBody || !rawBody.trim()) {
+      throw new ApiHttpError(400, "Webhook JSON payload is required.");
+    }
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(rawBody);
+    } catch {
+      throw new ApiHttpError(400, "Malformed webhook JSON payload.");
+    }
+
+    const payloadObj = asObj(parsed);
+    if (!payloadObj) {
+      throw new ApiHttpError(400, "Webhook payload must be a JSON object.");
+    }
+
+    const { tier, email, orgName } = extractFulfillmentClaims(payloadObj);
+    const licenseKey = issueLicenseKey({ tier, email, orgName });
+
+    return NextResponse.json({
+      ok: true,
+      tier,
+      email,
+      orgName,
+      licenseKey,
+    });
+  } catch (error) {
+    return handleApiError(error);
+  }
+}

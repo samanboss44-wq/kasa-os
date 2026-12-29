@@ -1,0 +1,43 @@
+# documentation: https://github.com/samanboss44-wq/kasa-os
+# slogan: Open-Core POS, Client Invoice Portal & Double-Entry Accounting OS
+# category: finance
+# tags: pos,accounting,invoicing,erp,fintech,sqlite,double-entry,rtl
+# port: 3100
+
+services:
+  kasa-os:
+    image: ${KASA_IMAGE:-ghcr.io/samanboss44-wq/kasa-os:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - SERVICE_FQDN_KASAOS_3100
+      - NODE_ENV=production
+      - PORT=3100
+      - HOSTNAME=0.0.0.0
+      - DATABASE_URL=file:/app/data/kasa.db
+      - KASA_AUTH_SECRET=${SERVICE_PASSWORD_64_AUTHSECRET}
+      - KASA_LICENSE_SECRET=${SERVICE_PASSWORD_64_LICENSESECRET}
+      - KASA_DEMO_MODE=${KASA_DEMO_MODE:-false}
+      - KASA_AUTH_STRICT=${KASA_AUTH_STRICT:-true}
+      - NEXT_PUBLIC_CHECKOUT_PRO_URL=${NEXT_PUBLIC_CHECKOUT_PRO_URL:-}
+      - NEXT_PUBLIC_CHECKOUT_AGENCY_URL=${NEXT_PUBLIC_CHECKOUT_AGENCY_URL:-}
+      - NEXT_PUBLIC_CHECKOUT_CLOUD_URL=${NEXT_PUBLIC_CHECKOUT_CLOUD_URL:-}
+      - POLAR_WEBHOOK_SECRET=${POLAR_WEBHOOK_SECRET:-}
+      - PADDLE_WEBHOOK_SECRET=${PADDLE_WEBHOOK_SECRET:-}
+    volumes:
+      - kasa-data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget --no-verbose --tries=1 --spider http://127.0.0.1:3100/api/health || wget --no-verbose --tries=1 --spider http://127.0.0.1:3100/launch || exit 1",
+        ]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  kasa-data:
