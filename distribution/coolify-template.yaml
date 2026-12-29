@@ -1,0 +1,59 @@
+# documentation: https://github.com/samanboss44-wq/kasa-os
+# slogan: Open-Core Point of Sale, Client Invoice Portals & Double-Entry Accounting in a Single Container.
+# category: finance
+# tags: pos,accounting,double-entry,invoicing,erp,fintech,sqlite,rtl,self-hosted
+# logo: svgs/kasaos.svg
+# port: 3100
+
+# ==============================================================================
+# Coolify Official Service Template — `templates/compose/kasaos.yaml`
+# ==============================================================================
+# PR Submission Instructions for `coollabsio/coolify`:
+# 1. Copy this file to `templates/compose/kasaos.yaml` in your `coolify` fork.
+# 2. Save the minimal KasaOS SVG icon below to `public/svgs/kasaos.svg`:
+#
+#    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+#      <rect width="64" height="64" rx="16" fill="#09090B"/>
+#      <rect x="3" y="3" width="58" height="58" rx="13" stroke="#10B981" stroke-opacity="0.35" stroke-width="2"/>
+#      <path d="M20 16V48M20 33L38 16M27 26.5L44 48" stroke="#10B981" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+#      <circle cx="45" cy="19" r="4.5" fill="#6366F1"/>
+#    </svg>
+#
+#    (Optional Base64 data URI of the SVG above for custom Coolify UI metadata):
+#    data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwOTA5MEIiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMyIgc3Ryb2tlPSIjMTBCOVgxIiBzdHJva2Utb3BhY2l0eT0iMC4zNSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTIwIDE2VjQ4TTIwIDMzTDM4IDE2TTI3IDI2LjVMNDQgNDgiIHN0cm9rZT0iIzEwQjk4MSIgc3Ryb2tlLXdpZHRoPSI1LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ1IiBjeT0iMTkiIHI9IjQuNSIgZmlsbD0iIzYzNjZGMSIvPjwvc3ZnPg==
+#
+# 3. Ensure `ghcr.io/samanboss44-wq/kasa-os:latest` package visibility is set
+#    to Public under GitHub Package Settings, then open PR `feat(templates): add KasaOS`.
+# ==============================================================================
+
+services:
+  kasaos:
+    image: ghcr.io/samanboss44-wq/kasa-os:latest
+    environment:
+      - SERVICE_FQDN_KASAOS_3100
+      - NODE_ENV=production
+      - PORT=3100
+      - HOSTNAME=0.0.0.0
+      - DATABASE_URL=file:/app/data/kasa.db
+      - KASA_AUTH_SECRET=${SERVICE_PASSWORD_64_AUTHSECRET}
+      - KASA_LICENSE_SECRET=${SERVICE_PASSWORD_64_LICENSESECRET}
+      - KASA_DEMO_MODE=${KASA_DEMO_MODE:-false}
+      - KASA_AUTH_STRICT=${KASA_AUTH_STRICT:-true}
+      - NEXT_PUBLIC_CHECKOUT_PRO_URL=${NEXT_PUBLIC_CHECKOUT_PRO_URL:-}
+      - NEXT_PUBLIC_CHECKOUT_AGENCY_URL=${NEXT_PUBLIC_CHECKOUT_AGENCY_URL:-}
+      - NEXT_PUBLIC_CHECKOUT_CLOUD_URL=${NEXT_PUBLIC_CHECKOUT_CLOUD_URL:-}
+      - POLAR_WEBHOOK_SECRET=${POLAR_WEBHOOK_SECRET:-}
+      - PADDLE_WEBHOOK_SECRET=${PADDLE_WEBHOOK_SECRET:-}
+    volumes:
+      - kasaos-data:/app/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "wget --no-verbose --tries=1 --spider http://127.0.0.1:3100/api/health || wget --no-verbose --tries=1 --spider http://127.0.0.1:3100/launch || exit 1"
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  kasaos-data:

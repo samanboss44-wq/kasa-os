@@ -13,6 +13,16 @@
 [![i18n LTR/RTL](https://img.shields.io/badge/Locales-EN_%C2%B7_FA_%C2%B7_AR_%C2%B7_ES-10b981)](#native-4-locale-ltrrtl--integer-minor-unit-currencies)
 [![Docker 3100](https://img.shields.io/badge/Docker-Port_3100-2496ed?logo=docker&logoColor=white)](#30-second-quickstart)
 
+<p align="center">
+  <img src="./docs/assets/kasaos-demo.gif" alt="KasaOS Live Demo — Ctrl+K OmniBar, Dual-Lens Double-Entry Ledger, Shareable Client Portal & Persian RTL" width="100%" />
+</p>
+
+| **`Ctrl+K` OmniBar & Flow Register (`/pos`)** | **Dual-Lens Outflows (`Dr === Cr` Accountant View)** |
+| :---: | :---: |
+| ![Ctrl+K OmniBar & Flow Register](./docs/assets/omnibar-pos.png) | ![Dual-Lens Outflows & Double-Entry Pills](./docs/assets/dual-lens-outflows.png) |
+| **Shareable Client Invoice Portal (`/p/[token]`)** | **`SHA-256` Fiscal Hash Chain & Native `FA` RTL** |
+| ![Shareable Client Invoice Portal](./docs/assets/client-portal.png) | ![SHA-256 Tamper-Evident Fiscal Chain in Persian RTL](./docs/assets/sha256-fiscal-rtl.png) |
+
 ---
 
 ## Why KasaOS? Solving SMB Financial Split-Brain

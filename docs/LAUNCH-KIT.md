@@ -2,7 +2,7 @@
 
 Ready-to-publish English copy for launching and distributing **KasaOS** across high-signal technical, founder, and SMB channels with **zero ad spend** and **zero sales calls**.
 
-> **Pre-Flight URL Placeholders:** Before publishing, replace `https://kasaos.dev` and `https://github.com/your-org/kasa-os` with your live public domain and GitHub repository URL. Point primary CTAs directly to `/launch` (interactive `Ctrl+K` sandbox + ROI calculator) and `/p/kasa-pub-inv-1003` (live public client invoice portal) with **no signup wall**.
+> **Pre-Flight URL Placeholders:** Before publishing, replace `https://kasaos.dev` and `https://github.com/samanboss44-wq/kasa-os` with your live public domain and GitHub repository URL. Point primary CTAs directly to `/launch` (interactive `Ctrl+K` sandbox + ROI calculator) and `/p/kasa-pub-inv-1003` (live public client invoice portal) with **no signup wall**.
 
 ---
 
@@ -23,7 +23,7 @@ I built KasaOS because almost every small shop, studio, and bilingual trading bu
 
 Live zero-signup sandbox: https://kasaos.dev/launch
 Live client invoice portal example: https://kasaos.dev/p/kasa-pub-inv-1003
-Repo (Docker + Next.js 15 + Prisma + SQLite): https://github.com/your-org/kasa-os
+Repo (Docker + Next.js 15 + Prisma + SQLite): https://github.com/samanboss44-wq/kasa-os
 
 What makes it technically different from typical POS or invoicing CRUD apps:
 
@@ -140,7 +140,7 @@ I love tools like Invoice Ninja and Akaunting, and full ERPs like Odoo have thei
 ```yaml
 services:
   kasa-os:
-    image: ghcr.io/your-org/kasa-os:latest # or build locally from repo
+    image: ghcr.io/samanboss44-wq/kasa-os:latest # or build locally from repo
     container_name: kasa-os
     restart: unless-stopped
     ports:
@@ -157,7 +157,7 @@ volumes:
 ```
 
 - **Live sandbox (no login required, resets periodically):** https://kasaos.dev/launch
-- **GitHub Repository:** https://github.com/your-org/kasa-os
+- **GitHub Repository:** https://github.com/samanboss44-wq/kasa-os
 
 Happy to take feature requests—especially around Coolify/Unraid templates, additional local VAT presets, or hardware barcode/printer workflows!
 ```
