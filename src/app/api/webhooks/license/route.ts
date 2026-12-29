@@ -12,6 +12,27 @@ function safeCompare(a: string, b: string): boolean {
   return bufA.length === bufB.length && timingSafeEqual(bufA, bufB);
 }
 
+function asObj(val: unknown): Record<string, unknown> | null {
+  return val && typeof val === "object" && !Array.isArray(val)
+    ? (val as Record<string, unknown>)
+    : null;
+}
+
+function deepSortKeys(val: unknown): unknown {
+  if (Array.isArray(val)) {
+    return val.map(deepSortKeys);
+  }
+  if (val && typeof val === "object") {
+    const obj = val as Record<string, unknown>;
+    const sorted: Record<string, unknown> = {};
+    for (const key of Object.keys(obj).sort()) {
+      sorted[key] = deepSortKeys(obj[key]);
+    }
+    return sorted;
+  }
+  return val;
+}
+
 function verifyPolarHmac(
   request: Request,
   rawBody: string,
@@ -122,10 +143,69 @@ function verifyPaddleHmac(
   return safeCompare(stripped, directHex);
 }
 
-function asObj(val: unknown): Record<string, unknown> | null {
-  return val && typeof val === "object" && !Array.isArray(val)
-    ? (val as Record<string, unknown>)
-    : null;
+function verifyCreemHmac(
+  request: Request,
+  rawBody: string,
+  secret: string
+): boolean {
+  const sigHeader =
+    request.headers.get("creem-signature") ??
+    request.headers.get("x-creem-signature");
+
+  if (!sigHeader) return false;
+
+  const stripped = sigHeader.trim().replace(/^sha256=/i, "").toLowerCase();
+  const expectedHex = createHmac("sha256", secret)
+    .update(rawBody, "utf8")
+    .digest("hex")
+    .toLowerCase();
+
+  return safeCompare(stripped, expectedHex);
+}
+
+function verifyOxaPayHmac(
+  request: Request,
+  rawBody: string,
+  secret: string
+): boolean {
+  const sigHeader =
+    request.headers.get("hmac") ?? request.headers.get("x-oxapay-hmac");
+
+  if (!sigHeader) return false;
+
+  const stripped = sigHeader.trim().replace(/^sha512=/i, "").toLowerCase();
+  const expectedHex = createHmac("sha512", secret)
+    .update(rawBody, "utf8")
+    .digest("hex")
+    .toLowerCase();
+
+  return safeCompare(stripped, expectedHex);
+}
+
+function verifyNowPaymentsHmac(
+  request: Request,
+  rawBody: string,
+  secret: string
+): boolean {
+  const sigHeader = request.headers.get("x-nowpayments-sig");
+  if (!sigHeader) return false;
+
+  let parsedObj: Record<string, unknown> | null = null;
+  try {
+    parsedObj = asObj(JSON.parse(rawBody));
+  } catch {
+    return false;
+  }
+  if (!parsedObj) return false;
+
+  const sortedJson = JSON.stringify(deepSortKeys(parsedObj));
+  const stripped = sigHeader.trim().replace(/^sha512=/i, "").toLowerCase();
+  const expectedHex = createHmac("sha512", secret)
+    .update(sortedJson, "utf8")
+    .digest("hex")
+    .toLowerCase();
+
+  return safeCompare(stripped, expectedHex);
 }
 
 function firstNonEmptyString(...candidates: unknown[]): string | null {
@@ -137,12 +217,32 @@ function firstNonEmptyString(...candidates: unknown[]): string | null {
   return null;
 }
 
+function parseDelimitedOrderId(orderId: string | null): {
+  tier?: string;
+  email?: string;
+  orgName?: string;
+} {
+  if (!orderId) return {};
+  const parts = orderId.split("|");
+  if (parts.length >= 4 && parts[0].trim().toLowerCase() === "kasa") {
+    return {
+      tier: parts[1]?.trim() || undefined,
+      email: parts[2]?.trim() || undefined,
+      orgName: parts[3]?.trim() || undefined,
+    };
+  }
+  return {};
+}
+
 function extractFulfillmentClaims(payload: Record<string, unknown>): {
   tier: PaidLicenseTier;
   email: string;
   orgName: string;
 } {
-  const data = asObj(payload.data);
+  const data =
+    asObj(payload.data) ??
+    asObj(payload.object) ??
+    asObj(asObj(payload.data)?.object);
   const payloadMeta = asObj(payload.metadata);
   const dataMeta = asObj(data?.metadata);
   const metadata = payloadMeta ?? dataMeta;
@@ -169,6 +269,18 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
   const firstItemPriceMeta =
     firstItemPriceCustom ?? asObj(firstItemPrice?.metadata);
 
+  const orderIdRaw = firstNonEmptyString(
+    payload.order_id,
+    payload.orderId,
+    data?.order_id,
+    data?.orderId,
+    metadata?.order_id,
+    dataMeta?.order_id,
+    customData?.order_id,
+    dataCustom?.order_id
+  );
+  const orderClaims = parseDelimitedOrderId(orderIdRaw);
+
   const email = firstNonEmptyString(
     payload.email,
     data?.email,
@@ -179,7 +291,8 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
     metadata?.email,
     dataMeta?.email,
     customData?.email,
-    dataCustom?.email
+    dataCustom?.email,
+    orderClaims.email
   );
 
   if (!email) {
@@ -206,7 +319,8 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
     firstItemPriceMeta?.tier,
     firstItemPriceMeta?.kasa_tier,
     asObj(firstItemPrice?.metadata)?.tier,
-    asObj(firstItemPrice?.metadata)?.kasa_tier
+    asObj(firstItemPrice?.metadata)?.kasa_tier,
+    orderClaims.tier
   );
 
   let tier: PaidLicenseTier | null = null;
@@ -228,7 +342,11 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
       firstItemProduct?.name,
       firstItemPrice?.name,
       firstItemPrice?.description,
-      data?.product_name
+      data?.product_name,
+      payload.description,
+      payload.order_description,
+      data?.description,
+      data?.order_description
     );
     if (productNameHint) {
       const upper = productNameHint.toUpperCase();
@@ -267,7 +385,8 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
       customer?.company,
       customer?.name,
       data?.billing_name,
-      user?.name
+      user?.name,
+      orderClaims.orgName
     ) ?? emailFallbackOrg;
 
   return {
@@ -283,16 +402,41 @@ export async function POST(request: Request) {
 
     const polarSecret = process.env.POLAR_WEBHOOK_SECRET?.trim();
     const paddleSecret = process.env.PADDLE_WEBHOOK_SECRET?.trim();
+    const creemSecret = process.env.CREEM_WEBHOOK_SECRET?.trim();
+    const oxapaySecret = process.env.OXAPAY_MERCHANT_API_KEY?.trim();
+    const nowpaymentsSecret = process.env.NOWPAYMENTS_IPN_SECRET?.trim();
 
-    if (polarSecret || paddleSecret) {
+    const oxapayValid = oxapaySecret
+      ? verifyOxaPayHmac(request, rawBody, oxapaySecret)
+      : false;
+
+    if (
+      polarSecret ||
+      paddleSecret ||
+      creemSecret ||
+      oxapaySecret ||
+      nowpaymentsSecret
+    ) {
       const polarValid = polarSecret
         ? verifyPolarHmac(request, rawBody, polarSecret)
         : false;
       const paddleValid = paddleSecret
         ? verifyPaddleHmac(request, rawBody, paddleSecret)
         : false;
+      const creemValid = creemSecret
+        ? verifyCreemHmac(request, rawBody, creemSecret)
+        : false;
+      const nowpaymentsValid = nowpaymentsSecret
+        ? verifyNowPaymentsHmac(request, rawBody, nowpaymentsSecret)
+        : false;
 
-      if (!polarValid && !paddleValid) {
+      if (
+        !polarValid &&
+        !paddleValid &&
+        !creemValid &&
+        !oxapayValid &&
+        !nowpaymentsValid
+      ) {
         return NextResponse.json(
           { error: "Invalid webhook HMAC signature." },
           { status: 401 }
@@ -316,6 +460,36 @@ export async function POST(request: Request) {
       throw new ApiHttpError(400, "Webhook payload must be a JSON object.");
     }
 
+    // 1. NOWPayments IPN intermediate state check (`waiting`, `confirming`, `sending`, etc.)
+    if (typeof payloadObj.payment_status === "string") {
+      if (payloadObj.payment_status.trim().toLowerCase() !== "finished") {
+        return NextResponse.json(
+          {
+            ok: true,
+            ignored: true,
+            status: payloadObj.payment_status,
+          },
+          { status: 200 }
+        );
+      }
+    }
+
+    // 2. OxaPay intermediate state check (`Waiting`, `Paying`, `Confirming`, `Expired`, etc.)
+    const isOxaPayPayload =
+      oxapayValid ||
+      Boolean(request.headers.get("hmac")) ||
+      payloadObj.track_id !== undefined ||
+      payloadObj.payCurrency !== undefined;
+
+    if (isOxaPayPayload && typeof payloadObj.status === "string") {
+      if (payloadObj.status.trim().toLowerCase() !== "paid") {
+        return new Response("ok", {
+          status: 200,
+          headers: { "Content-Type": "text/plain" },
+        });
+      }
+    }
+
     const { tier, email, orgName } = extractFulfillmentClaims(payloadObj);
     const licenseKey = issueLicenseKey({ tier, email, orgName });
     const delivery = await deliverLicenseEmail({
@@ -324,6 +498,13 @@ export async function POST(request: Request) {
       tier,
       licenseKey,
     });
+
+    if (oxapayValid) {
+      return new Response("ok", {
+        status: 200,
+        headers: { "Content-Type": "text/plain" },
+      });
+    }
 
     return NextResponse.json({
       ok: true,

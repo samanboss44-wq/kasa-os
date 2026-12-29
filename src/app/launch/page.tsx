@@ -26,9 +26,9 @@ import {
   Sparkles,
   Sun,
   Terminal,
-  X,
   Zap,
 } from "lucide-react";
+import { CheckoutModal } from "@/components/CheckoutModal";
 import { useKasa } from "@/components/KasaProvider";
 import { parseOmniCommand } from "@/lib/command-parser";
 import { SUPPORTED_LOCALES, type LocaleCode } from "@/lib/i18n";
@@ -745,21 +745,6 @@ const DEPLOY_TARGETS = [
   },
 ] as const;
 
-const PLACEHOLDER_CHECKOUT_TOKENS = [
-  "polar_cl_kasaos_",
-  "polar_cl_xxxxx",
-  "polar_cl_yyyyy",
-  "polar_cl_zzzzz",
-  "example.com",
-] as const;
-
-function isRealCheckoutUrl(url: string): boolean {
-  const trimmed = url.trim();
-  if (!trimmed) return false;
-  const lower = trimmed.toLowerCase();
-  return !PLACEHOLDER_CHECKOUT_TOKENS.some((token) => lower.includes(token));
-}
-
 function formatUsdWhole(amount: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -850,18 +835,7 @@ export default function LaunchPage() {
     "PRO" | "AGENCY" | "CLOUD" | null
   >(null);
 
-  const checkoutUrls = {
-    PRO: process.env.NEXT_PUBLIC_CHECKOUT_PRO_URL || "",
-    AGENCY: process.env.NEXT_PUBLIC_CHECKOUT_AGENCY_URL || "",
-    CLOUD: process.env.NEXT_PUBLIC_CHECKOUT_CLOUD_URL || "",
-  };
-
   const handleCheckoutTier = (tier: "PRO" | "AGENCY" | "CLOUD") => {
-    const targetUrl = (checkoutUrls[tier] ?? "").trim();
-    if (isRealCheckoutUrl(targetUrl)) {
-      window.location.href = targetUrl;
-      return;
-    }
     setCheckoutPreviewTier(tier);
   };
 
@@ -1850,91 +1824,11 @@ export default function LaunchPage() {
         </section>
       </main>
 
-      {/* Instant License Checkout & Webhook Preview Modal */}
-      {checkoutPreviewTier && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setCheckoutPreviewTier(null)}
-        >
-          <div
-            className="kasa-card relative w-full max-w-xl space-y-5 p-6 text-start shadow-kasa-elevated"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-kasa-accent/35 bg-kasa-accent-soft px-2.5 py-0.5 text-[11px] font-bold text-kasa-accent">
-                  <KeyRound className="h-3 w-3" />
-                  <span>
-                    {copy.checkoutModalBadge} ·{" "}
-                    {checkoutPreviewTier === "AGENCY"
-                      ? "AGENCY ($599)"
-                      : checkoutPreviewTier === "CLOUD"
-                      ? "CLOUD ($24/mo)"
-                      : "PRO ($199)"}
-                  </span>
-                </span>
-                <h3 className="text-lg font-bold text-kasa-fg">
-                  {copy.checkoutModalTitle}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setCheckoutPreviewTier(null)}
-                className="rounded-lg border border-kasa-border bg-kasa-panel p-1.5 text-kasa-muted hover:text-kasa-fg"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <p className="text-xs leading-relaxed text-kasa-muted">
-              {copy.checkoutModalSub}
-            </p>
-
-            <div className="space-y-2 rounded-xl border border-kasa-border bg-kasa-panel/60 p-3.5 text-xs text-kasa-fg">
-              <div className="font-medium">{copy.checkoutStep1}</div>
-              <div className="font-medium">{copy.checkoutStep2}</div>
-              <div className="font-medium text-kasa-accent">
-                {copy.checkoutStep3}
-              </div>
-            </div>
-
-            <pre
-              dir="ltr"
-              className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-[11px] leading-relaxed text-emerald-400"
-            >
-              <code>{`POST /api/webhooks/license
-{
-  "tier": "${checkoutPreviewTier === "AGENCY" ? "AGENCY" : "PRO"}",
-  "email": "buyer@example.com",
-  "orgName": "Studio"
-}
-// → 200 OK · Offline HMAC-SHA256 Signed Key:
-"KASA-${checkoutPreviewTier === "AGENCY" ? "AGENCY" : "PRO"}-eyJ2IjoxLCJ0aWVyIjoi...9f599bc9166177fa"`}</code>
-            </pre>
-
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-end pt-1">
-              <button
-                type="button"
-                onClick={() => setCheckoutPreviewTier(null)}
-                className="rounded-xl border border-kasa-border bg-kasa-panel px-4 py-2.5 text-xs font-semibold text-kasa-muted transition hover:text-kasa-fg"
-              >
-                {copy.checkoutCloseBtn}
-              </button>
-              <Link
-                href="/settings#license"
-                onClick={() => setCheckoutPreviewTier(null)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-kasa-accent px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-kasa-accent-hover"
-              >
-                <ShieldCheck className="h-4 w-4" />
-                <span>{copy.checkoutTestBtn}</span>
-                <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Unified Multi-Rail Checkout Modal */}
+      <CheckoutModal
+        tier={checkoutPreviewTier}
+        onClose={() => setCheckoutPreviewTier(null)}
+      />
 
       {/* Clean Footer */}
       <footer className="border-t border-kasa-border bg-kasa-surface/60 py-8">
