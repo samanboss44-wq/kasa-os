@@ -217,11 +217,11 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     mostPopular: "Most Popular",
     tier1Name: "Community Open-Core",
     tier1Price: "$0",
-    tier1Period: "forever · MIT / AGPL on GitHub",
+    tier1Period: "forever · MIT Open-Core on GitHub",
     tier1Desc: "Full single-node POS, invoicing, and double-entry accounting for independent studios and makers.",
     tier1Features: [
       "Flow Register POS & Ctrl+K Natural OmniBar",
-      "12-Account Double-Entry General Ledger",
+      "14-Account Double-Entry General Ledger",
       "Editorial A4, Minimal & 80mm Thermal Receipts",
       "QuickBooks / Square / Zoho CSV Importer",
       "Self-host via Docker Compose & SQLite/Postgres",
@@ -355,11 +355,11 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     mostPopular: "محبوب‌ترین انتخاب",
     tier1Name: "نسخه کامیونیتی Open-Core",
     tier1Price: "$0",
-    tier1Period: "رایگان همیشگی · MIT / AGPL در گیت‌هاب",
+    tier1Period: "رایگان همیشگی · MIT Open-Core در گیت‌هاب",
     tier1Desc: "مناسب فروشگاه‌های مستقل و استودیوها با تمام امکانات پایه فروش و دفتر کل دوطرفه.",
     tier1Features: [
       "صندوق فروش سریع و نوار فرمان هوشمند Ctrl+K",
-      "دفتر کل حسابداری دوطرفه با ۱۲ حساب استاندارد",
+      "دفتر کل حسابداری دوطرفه با ۱۴ حساب استاندارد",
       "چاپ فاکتور A4 و رسید حرارتی ۸۰ میلی‌متری",
       "ورود هوشمند CSV از QuickBooks / Square / Zoho",
       "نصب آسان با Docker Compose",
@@ -493,11 +493,11 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     mostPopular: "الأكثر شعبية",
     tier1Name: "مجتمع Open-Core",
     tier1Price: "$0",
-    tier1Period: "مجاناً للأبد · MIT / AGPL على GitHub",
+    tier1Period: "مجاناً للأبد · MIT Open-Core على GitHub",
     tier1Desc: "نظام نقاط بيع وفوترة ومحاسبة قيد مزدوج كامل للمتاجر المستقلة.",
     tier1Features: [
       "نقطة بيع سريعة وشريط أوامر Ctrl+K الذكي",
-      "دفتر أستاذ عام من 12 حساباً قياسياً",
+      "دفتر أستاذ عام من 14 حساباً قياسياً",
       "طباعة A4 وإيصالات حرارية 80مم",
       "مستورد CSV ذكي من QuickBooks وSquare وZoho",
       "استضافة ذاتية عبر Docker Compose",
@@ -631,11 +631,11 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     mostPopular: "Más Popular",
     tier1Name: "Community Open-Core",
     tier1Price: "$0",
-    tier1Period: "para siempre · MIT / AGPL en GitHub",
+    tier1Period: "para siempre · MIT Open-Core en GitHub",
     tier1Desc: "TPV, facturación y contabilidad de partida doble completa para estudios y comercios independientes.",
     tier1Features: [
       "Caja Rápida TPV y OmniBar Natural Ctrl+K",
-      "Libro Mayor de Partida Doble con 12 Cuentas",
+      "Libro Mayor de Partida Doble con 14 Cuentas",
       "Impresión A4 Editorial, Minimal y Térmica 80mm",
       "Importador CSV de QuickBooks / Square / Zoho",
       "Auto-alojamiento con Docker Compose",
@@ -721,7 +721,7 @@ const DEPLOY_TARGETS = [
     name: "Docker Compose",
     badge: "Recommended · Any Linux/macOS/Windows VPS",
     command:
-      "curl -fsSL https://raw.githubusercontent.com/kasaos/kasa-os/main/docker-compose.yml -o compose.yml && docker compose up -d",
+      "curl -fsSL https://raw.githubusercontent.com/samanboss44-wq/kasa-os/main/docker-compose.yml -o compose.yml && docker compose up -d",
   },
   {
     id: "railway",
@@ -734,7 +734,7 @@ const DEPLOY_TARGETS = [
     name: "Coolify Self-Host",
     badge: "Auto-SSL Traefik + Automatic Backups",
     command:
-      "coolify resource create --type docker-compose --repo https://github.com/kasaos/kasa-os --port 3100",
+      "coolify resource create --type docker-compose --repo https://github.com/samanboss44-wq/kasa-os --port 3100",
   },
   {
     id: "hetzner",
@@ -744,6 +744,21 @@ const DEPLOY_TARGETS = [
       "hcloud server create --name kasa-ledger --type cx22 --image docker-ce && ssh root@kasa-ledger 'docker compose up -d'",
   },
 ] as const;
+
+const PLACEHOLDER_CHECKOUT_TOKENS = [
+  "polar_cl_kasaos_",
+  "polar_cl_xxxxx",
+  "polar_cl_yyyyy",
+  "polar_cl_zzzzz",
+  "example.com",
+] as const;
+
+function isRealCheckoutUrl(url: string): boolean {
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  const lower = trimmed.toLowerCase();
+  return !PLACEHOLDER_CHECKOUT_TOKENS.some((token) => lower.includes(token));
+}
 
 function formatUsdWhole(amount: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -842,8 +857,8 @@ export default function LaunchPage() {
   };
 
   const handleCheckoutTier = (tier: "PRO" | "AGENCY" | "CLOUD") => {
-    const targetUrl = checkoutUrls[tier]?.trim();
-    if (targetUrl) {
+    const targetUrl = (checkoutUrls[tier] ?? "").trim();
+    if (isRealCheckoutUrl(targetUrl)) {
       window.location.href = targetUrl;
       return;
     }

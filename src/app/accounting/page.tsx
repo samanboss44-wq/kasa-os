@@ -94,8 +94,8 @@ const ACCOUNTING_COPY = {
     totalEquity: "Owner Equity + Retained Earnings",
     balanceSheetTitle: "Balance Sheet",
     assetsSection: "Assets (1000–1300)",
-    liabilitiesSection: "Liabilities (2100–2200)",
-    equitySection: "Equity & Retained Earnings (3000)",
+    liabilitiesSection: "Liabilities (2000–2200)",
+    equitySection: "Equity & Retained Earnings (3000–3100)",
     retainedEarningsRow: "Current Period Net Income (Retained)",
     totalLiabilitiesAndEquity: "Total Liabilities & Equity",
     pnlTitle: "Profit & Loss (Income Statement)",
@@ -107,7 +107,7 @@ const ACCOUNTING_COPY = {
     grossMargin: "Gross Margin",
     opex: "Less: Operating Expenses (6000)",
     netOperatingIncome: "Net Operating Income",
-    trialBalanceTitle: "12-Account System Trial Balance",
+    trialBalanceTitle: "14-Account System Trial Balance",
     colCode: "Code",
     colAccount: "Ledger Account",
     colCategory: "Category",
@@ -153,7 +153,7 @@ const ACCOUNTING_COPY = {
   fa: {
     title: "مرکز حسابداری دوطرفه، بستن شیفت (Z-Report) و حسابرسی",
     subtitle:
-      "ترازنامه و سود و زیان لحظه‌ای، دفتر روزنامه و تراز آزمایشی ۱۲ حساب، شمارش صندوق و گزارش ضدتقلب.",
+      "ترازنامه و سود و زیان لحظه‌ای، دفتر روزنامه و تراز آزمایشی ۱۴ حساب، شمارش صندوق و گزارش ضدتقلب.",
     recordExpenseBtn: "ثبت هزینه عملیاتی",
     verifiedBadge: "تراز آزمایشی Dr === Cr ✓",
     tabStatements: "۱. صورت‌های مالی (ترازنامه و سود و زیان)",
@@ -167,8 +167,8 @@ const ACCOUNTING_COPY = {
     totalEquity: "سرمایه و سود انباشته دوره",
     balanceSheetTitle: "ترازنامه (Balance Sheet)",
     assetsSection: "دارایی‌ها (1000 تا 1300)",
-    liabilitiesSection: "بدهی‌ها (2100 تا 2200)",
-    equitySection: "حقوق صاحبان سهام و سود دوره (3000)",
+    liabilitiesSection: "بدهی‌ها (2000 تا 2200)",
+    equitySection: "حقوق صاحبان سهام و سود دوره (3000 تا 3100)",
     retainedEarningsRow: "سود (زیان) خالص دوره جاری",
     totalLiabilitiesAndEquity: "جمع بدهی‌ها و حقوق صاحبان سهام",
     pnlTitle: "صورت سود و زیان (P&L)",
@@ -180,7 +180,7 @@ const ACCOUNTING_COPY = {
     grossMargin: "حاشیه سود ناخالص",
     opex: "کسر می‌شود: هزینه‌های عملیاتی (6000)",
     netOperatingIncome: "سود خالص عملیاتی",
-    trialBalanceTitle: "تراز آزمایشی ۱۲ حساب استاندارد سیستم",
+    trialBalanceTitle: "تراز آزمایشی ۱۴ حساب استاندارد سیستم",
     colCode: "کد حساب",
     colAccount: "نام حساب",
     colCategory: "گروه",
@@ -240,8 +240,8 @@ const ACCOUNTING_COPY = {
     totalEquity: "حقوق الملكية والأرباح المحتجزة",
     balanceSheetTitle: "الميزانية العمومية",
     assetsSection: "الأصول (1000–1300)",
-    liabilitiesSection: "الالتزامات (2100–2200)",
-    equitySection: "حقوق الملكية وأرباح الفترة (3000)",
+    liabilitiesSection: "الالتزامات (2000–2200)",
+    equitySection: "حقوق الملكية وأرباح الفترة (3000–3100)",
     retainedEarningsRow: "صافي دخل الفترة الحالية",
     totalLiabilitiesAndEquity: "إجمالي الالتزامات وحقوق الملكية",
     pnlTitle: "قائمة الأرباح والخسائر",
@@ -253,7 +253,7 @@ const ACCOUNTING_COPY = {
     grossMargin: "هامش الربح الإجمالي",
     opex: "ناقص: المصاريف التشغيلية (6000)",
     netOperatingIncome: "صافي الدخل التشغيلي",
-    trialBalanceTitle: "ميزان المراجعة لـ 12 حساباً أساسياً",
+    trialBalanceTitle: "ميزان المراجعة لـ 14 حساباً أساسياً",
     colCode: "الرمز",
     colAccount: "الحساب",
     colCategory: "الفئة",
@@ -313,8 +313,8 @@ const ACCOUNTING_COPY = {
     totalEquity: "Patrimonio + Resultado del Periodo",
     balanceSheetTitle: "Balance General",
     assetsSection: "Activos (1000–1300)",
-    liabilitiesSection: "Pasivos (2100–2200)",
-    equitySection: "Patrimonio y Resultado (3000)",
+    liabilitiesSection: "Pasivos (2000–2200)",
+    equitySection: "Patrimonio y Resultado (3000–3100)",
     retainedEarningsRow: "Resultado Neto del Periodo Actual",
     totalLiabilitiesAndEquity: "Total Pasivos y Patrimonio",
     pnlTitle: "Estado de Pérdidas y Ganancias (P&L)",
@@ -326,7 +326,7 @@ const ACCOUNTING_COPY = {
     grossMargin: "Margen Bruto",
     opex: "Menos: Gastos Operativos (6000)",
     netOperatingIncome: "Resultado Operativo Neto",
-    trialBalanceTitle: "Balance de Comprobación (12 Cuentas del Sistema)",
+    trialBalanceTitle: "Balance de Comprobación (14 Cuentas del Sistema)",
     colCode: "Código",
     colAccount: "Cuenta Contable",
     colCategory: "Categoría",
@@ -948,11 +948,11 @@ export default function AccountingHubPage() {
       )}
 
       {/* ============================================================================
-         TAB 2: DOUBLE-ENTRY JOURNAL & 12-ACCOUNT TRIAL BALANCE
+         TAB 2: DOUBLE-ENTRY JOURNAL & 14-ACCOUNT TRIAL BALANCE
          ============================================================================ */}
       {activeTab === "JOURNAL" && (
         <div className="space-y-6">
-          {/* 12-Account System Trial Balance Table */}
+          {/* 14-Account System Trial Balance Table */}
           <div className="kasa-card overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-kasa-border px-6 py-4">
               <h2 className="text-sm font-semibold text-kasa-fg">

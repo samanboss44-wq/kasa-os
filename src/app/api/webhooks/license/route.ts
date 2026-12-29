@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { issueLicenseKey, type PaidLicenseTier } from "@/lib/license";
+import { deliverLicenseEmail } from "@/lib/license-delivery";
 import { ApiHttpError, handleApiError } from "../../_helpers";
 
 export const dynamic = "force-dynamic";
@@ -142,8 +143,12 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
   orgName: string;
 } {
   const data = asObj(payload.data);
-  const metadata = asObj(payload.metadata) ?? asObj(data?.metadata);
-  const customData = asObj(payload.custom_data) ?? asObj(data?.custom_data);
+  const payloadMeta = asObj(payload.metadata);
+  const dataMeta = asObj(data?.metadata);
+  const metadata = payloadMeta ?? dataMeta;
+  const payloadCustom = asObj(payload.custom_data);
+  const dataCustom = asObj(data?.custom_data);
+  const customData = payloadCustom ?? dataCustom;
   const customer = asObj(payload.customer) ?? asObj(data?.customer);
   const user = asObj(payload.user) ?? asObj(data?.user);
   const billingDetails =
@@ -151,11 +156,18 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
   const product = asObj(payload.product) ?? asObj(data?.product);
   const productMeta = asObj(product?.metadata);
 
-  const items = Array.isArray(data?.items) ? data.items : [];
+  const items = Array.isArray(data?.items)
+    ? data.items
+    : Array.isArray(payload.items)
+      ? payload.items
+      : [];
   const firstItem = asObj(items[0]);
   const firstItemPrice = asObj(firstItem?.price);
   const firstItemProduct = asObj(firstItem?.product);
-  const firstItemPriceMeta = asObj(firstItemPrice?.custom_data);
+  const firstItemProductMeta = asObj(firstItemProduct?.metadata);
+  const firstItemPriceCustom = asObj(firstItemPrice?.custom_data);
+  const firstItemPriceMeta =
+    firstItemPriceCustom ?? asObj(firstItemPrice?.metadata);
 
   const email = firstNonEmptyString(
     payload.email,
@@ -165,7 +177,9 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
     user?.email,
     billingDetails?.email,
     metadata?.email,
-    customData?.email
+    dataMeta?.email,
+    customData?.email,
+    dataCustom?.email
   );
 
   if (!email) {
@@ -174,11 +188,25 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
 
   const explicitTierRaw = firstNonEmptyString(
     payload.tier,
+    payload.kasa_tier,
     data?.tier,
+    data?.kasa_tier,
     metadata?.tier,
+    metadata?.kasa_tier,
+    dataMeta?.tier,
+    dataMeta?.kasa_tier,
     customData?.tier,
+    customData?.kasa_tier,
+    dataCustom?.tier,
+    dataCustom?.kasa_tier,
     productMeta?.tier,
-    firstItemPriceMeta?.tier
+    productMeta?.kasa_tier,
+    firstItemProductMeta?.tier,
+    firstItemProductMeta?.kasa_tier,
+    firstItemPriceMeta?.tier,
+    firstItemPriceMeta?.kasa_tier,
+    asObj(firstItemPrice?.metadata)?.tier,
+    asObj(firstItemPrice?.metadata)?.kasa_tier
   );
 
   let tier: PaidLicenseTier | null = null;
@@ -186,10 +214,12 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
     const normalized = explicitTierRaw.toUpperCase();
     if (normalized === "PRO" || normalized === "AGENCY") {
       tier = normalized;
+    } else if (normalized === "CLOUD") {
+      tier = "PRO";
     } else {
       throw new ApiHttpError(
         400,
-        `Invalid license tier "${explicitTierRaw}". Expected "PRO" or "AGENCY".`
+        `Invalid license tier "${explicitTierRaw}". Expected "PRO", "AGENCY", or "CLOUD".`
       );
     }
   } else {
@@ -203,7 +233,7 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
     if (productNameHint) {
       const upper = productNameHint.toUpperCase();
       if (upper.includes("AGENCY")) tier = "AGENCY";
-      else if (upper.includes("PRO")) tier = "PRO";
+      else if (upper.includes("PRO") || upper.includes("CLOUD")) tier = "PRO";
     }
   }
 
@@ -227,8 +257,12 @@ function extractFulfillmentClaims(payload: Record<string, unknown>): {
       data?.org,
       metadata?.orgName,
       metadata?.org,
+      dataMeta?.orgName,
+      dataMeta?.org,
       customData?.orgName,
       customData?.org,
+      dataCustom?.orgName,
+      dataCustom?.org,
       customer?.organization_name,
       customer?.company,
       customer?.name,
@@ -284,6 +318,12 @@ export async function POST(request: Request) {
 
     const { tier, email, orgName } = extractFulfillmentClaims(payloadObj);
     const licenseKey = issueLicenseKey({ tier, email, orgName });
+    const delivery = await deliverLicenseEmail({
+      email,
+      orgName,
+      tier,
+      licenseKey,
+    });
 
     return NextResponse.json({
       ok: true,
@@ -291,6 +331,7 @@ export async function POST(request: Request) {
       email,
       orgName,
       licenseKey,
+      delivery,
     });
   } catch (error) {
     return handleApiError(error);

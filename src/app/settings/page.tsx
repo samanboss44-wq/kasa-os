@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowRight,
   Building2,
   CheckCircle2,
   Crown,
@@ -17,6 +18,7 @@ import {
   Plus,
   Printer,
   RefreshCw,
+  Rocket,
   RotateCcw,
   Save,
   ShieldCheck,
@@ -88,6 +90,11 @@ const SETTINGS_COPY = {
     deactivateBtn: "Deactivate / Revert to Community",
     fillSampleProBtn: "Fill Sample Pro Key (Sandbox Test)",
     previewPortalBtn: "Preview Client Portal (/p/kasa-pub-inv-1002)",
+    upgradeHeadline: "Upgrade to Lifetime White-Label & Signed Fiscal Certificates",
+    upgradeSub:
+      "One-time cryptographic license — removes Powered-by badge, unlocks SHA-256 fiscal exports, and verifies 100% offline.",
+    buyProCta: "Buy Pro Lifetime ($199)",
+    buyAgencyCta: "Buy Agency ($599)",
     licenseActivatedBanner: "License verified and white-label capabilities unlocked.",
     licenseRevertedBanner: "Workspace reverted to Community Open-Core tier.",
     licenseInvalidError: "Invalid cryptographic license key.",
@@ -154,6 +161,11 @@ const SETTINGS_COPY = {
     deactivateBtn: "غیرفعال‌سازی / بازگشت به Community",
     fillSampleProBtn: "درج کلید نمونه Pro (تست محیط آزمایشی)",
     previewPortalBtn: "مشاهده درگاه مشتری (/p/kasa-pub-inv-1002)",
+    upgradeHeadline: "ارتقا به لایسنس دائمی White-Label و گواهی رسمی مالی",
+    upgradeSub:
+      "پرداخت یک‌باره مادام‌العمر — حذف نشان KasaOS، صدور گواهی حسابرسی SHA-256 و اعتبارسنجی کاملاً آفلاین.",
+    buyProCta: "Buy Pro Lifetime ($199) · خرید Pro",
+    buyAgencyCta: "Buy Agency ($599) · خرید Agency",
     licenseActivatedBanner: "لایسنس تایید شد و قابلیت‌های White-Label فعال گردید.",
     licenseRevertedBanner: "محیط کاری به نسخه رایگان Community بازگردانده شد.",
     licenseInvalidError: "کلید لایسنس نامعتبر است.",
@@ -220,6 +232,11 @@ const SETTINGS_COPY = {
     deactivateBtn: "إلغاء التفعيل / العودة إلى Community",
     fillSampleProBtn: "تعبئة مفتاح Pro تجريبي (اختبار فوري)",
     previewPortalBtn: "معاينة بوابة العميل (/p/kasa-pub-inv-1002)",
+    upgradeHeadline: "الترقية إلى العلامة البيضاء مدى الحياة والشهادات المالية الموقعة",
+    upgradeSub:
+      "ترخيص مشفر لمرة واحدة — يزيل شارة KasaOS ويفعّل شهادات التدقيق SHA-256 دون اتصال خارجي.",
+    buyProCta: "Buy Pro Lifetime ($199) · شراء Pro",
+    buyAgencyCta: "Buy Agency ($599) · شراء Agency",
     licenseActivatedBanner: "تم تفعيل الترخيص وإتاحة مزايا العلامة البيضاء.",
     licenseRevertedBanner: "تمت إعادة مساحة العمل إلى الإصدار المجاني Community.",
     licenseInvalidError: "مفتاح الترخيص غير صالح.",
@@ -285,6 +302,11 @@ const SETTINGS_COPY = {
     deactivateBtn: "Desactivar / Volver a Community",
     fillSampleProBtn: "Rellenar Clave Pro de Prueba (Sandbox)",
     previewPortalBtn: "Ver Portal de Cliente (/p/kasa-pub-inv-1002)",
+    upgradeHeadline: "Actualiza a Marca Blanca Vitalicia y Certificados Fiscales Firmados",
+    upgradeSub:
+      "Licencia criptográfica de pago único — elimina la insignia KasaOS y activa certificados SHA-256 100% offline.",
+    buyProCta: "Comprar Pro Vitalicio ($199)",
+    buyAgencyCta: "Comprar Agency ($599)",
     licenseActivatedBanner: "Licencia verificada y funciones de marca blanca activadas.",
     licenseRevertedBanner: "Espacio revertido a la edición gratuita Community.",
     licenseInvalidError: "Clave de licencia criptográfica no válida.",
@@ -329,6 +351,21 @@ const SETTINGS_COPY = {
     resetEmptySuccess: "Espacio limpio listo para operar con las 14 cuentas base.",
   },
 } as const;
+
+const PLACEHOLDER_CHECKOUT_TOKENS = [
+  "polar_cl_kasaos_",
+  "polar_cl_xxxxx",
+  "polar_cl_yyyyy",
+  "polar_cl_zzzzz",
+  "example.com",
+] as const;
+
+function isRealCheckoutUrl(url: string): boolean {
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  const lower = trimmed.toLowerCase();
+  return !PLACEHOLDER_CHECKOUT_TOKENS.some((token) => lower.includes(token));
+}
 
 export default function SettingsPage() {
   const { locale, setLocale, setCurrency, refreshWorkspace, refreshAuth } =
@@ -630,6 +667,15 @@ export default function SettingsPage() {
   const isPaidLicense =
     licenseState.licenseTier === "PRO" || licenseState.licenseTier === "AGENCY";
 
+  const rawProCheckoutUrl = (
+    process.env.NEXT_PUBLIC_CHECKOUT_PRO_URL || ""
+  ).trim();
+  const rawAgencyCheckoutUrl = (
+    process.env.NEXT_PUBLIC_CHECKOUT_AGENCY_URL || ""
+  ).trim();
+  const hasRealProCheckout = isRealCheckoutUrl(rawProCheckoutUrl);
+  const hasRealAgencyCheckout = isRealCheckoutUrl(rawAgencyCheckoutUrl);
+
   const tierBadgeLabel =
     licenseState.licenseTier === "AGENCY"
       ? copy.tierAgency
@@ -798,6 +844,64 @@ export default function SettingsPage() {
             </span>
           </div>
         </div>
+
+        {/* Commercial Upgrade CTA Row (Community Tier Only) */}
+        {!isPaidLicense && (
+          <div className="flex flex-col gap-3 rounded-xl border border-kasa-accent/35 bg-kasa-accent-soft/40 ps-4 pe-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-0.5 text-start">
+              <div className="text-xs font-bold text-kasa-fg">
+                {copy.upgradeHeadline}
+              </div>
+              <p className="text-[11px] text-kasa-muted">{copy.upgradeSub}</p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 sm:ms-3 sm:shrink-0">
+              {hasRealProCheckout ? (
+                <a
+                  href={rawProCheckoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-lg bg-kasa-accent ps-3.5 pe-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-kasa-accent-hover"
+                >
+                  <Rocket className="me-1.5 h-3.5 w-3.5 shrink-0" />
+                  <span>{copy.buyProCta}</span>
+                  <ExternalLink className="ms-1.5 h-3 w-3 shrink-0" />
+                </a>
+              ) : (
+                <Link
+                  href="/launch#pricing"
+                  className="inline-flex items-center justify-center rounded-lg bg-kasa-accent ps-3.5 pe-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-kasa-accent-hover"
+                >
+                  <Rocket className="me-1.5 h-3.5 w-3.5 shrink-0" />
+                  <span>{copy.buyProCta}</span>
+                  <ArrowRight className="ms-1.5 h-3.5 w-3.5 shrink-0 rtl:rotate-180" />
+                </Link>
+              )}
+
+              {hasRealAgencyCheckout ? (
+                <a
+                  href={rawAgencyCheckoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-lg border border-amber-500/45 bg-amber-500/15 ps-3.5 pe-3.5 py-2 text-xs font-semibold text-amber-700 dark:text-amber-300 transition hover:bg-amber-500 hover:text-zinc-950"
+                >
+                  <Crown className="me-1.5 h-3.5 w-3.5 shrink-0" />
+                  <span>{copy.buyAgencyCta}</span>
+                  <ExternalLink className="ms-1.5 h-3 w-3 shrink-0" />
+                </a>
+              ) : (
+                <Link
+                  href="/launch#pricing"
+                  className="inline-flex items-center justify-center rounded-lg border border-amber-500/45 bg-amber-500/15 ps-3.5 pe-3.5 py-2 text-xs font-semibold text-amber-700 dark:text-amber-300 transition hover:bg-amber-500 hover:text-zinc-950"
+                >
+                  <Crown className="me-1.5 h-3.5 w-3.5 shrink-0" />
+                  <span>{copy.buyAgencyCta}</span>
+                  <ArrowRight className="ms-1.5 h-3.5 w-3.5 shrink-0 rtl:rotate-180" />
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* License Activation Form + 1-Click Sandbox Key Helper */}
         <form onSubmit={handleActivateLicense} className="space-y-3">
