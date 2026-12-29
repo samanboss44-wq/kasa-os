@@ -11,10 +11,10 @@ Ready-to-submit entry for [**awesome-selfhosted**](https://github.com/awesome-se
 - **Description Length:** `185` characters (strictly `< 250` character limit, neutral factual phrasing, zero banned marketing adjectives).
 
 ```markdown
-- [KasaOS](https://kasaos.dev) - Point of sale, shareable client invoice portals, and perpetual double-entry general ledger with a keyboard transaction bar, multi-currency FX, LTR/RTL locales, and SHA-256 fiscal audit chain. ([Source Code](https://github.com/samanboss44-wq/kasa-os), [Demo](https://kasaos.dev/launch)) `MIT` `Docker/Nodejs`
+- [KasaOS](https://kasaos.space) - Point of sale, shareable client invoice portals, and perpetual double-entry general ledger with a keyboard transaction bar, multi-currency FX, LTR/RTL locales, and SHA-256 fiscal audit chain. ([Source Code](https://github.com/samanboss44-wq/kasa-os), [Demo](https://kasaos.space/launch)) `MIT` `Docker/Nodejs`
 ```
 
-> **If submitting before `kasaos.dev` DNS is live** (using GitHub repo as main URL):
+> **If submitting before `kasaos.space` DNS is live** (using GitHub repo as main URL):
 > ```markdown
 > - [KasaOS](https://github.com/samanboss44-wq/kasa-os) - Point of sale, shareable client invoice portals, and perpetual double-entry general ledger with a keyboard transaction bar, multi-currency FX, LTR/RTL locales, and SHA-256 fiscal audit chain. `MIT` `Docker/Nodejs`
 > ```
@@ -27,8 +27,8 @@ Since `awesome-selfhosted` generates its Markdown list from `awesome-selfhosted/
 
 ```yaml
 name: KasaOS
-website_url: https://kasaos.dev
-demo_url: https://kasaos.dev/launch
+website_url: https://kasaos.space
+demo_url: https://kasaos.space/launch
 source_code_url: https://github.com/samanboss44-wq/kasa-os
 description: Point of sale, shareable client invoice portals, and perpetual double-entry general ledger with a keyboard transaction bar, multi-currency FX, LTR/RTL locales, and SHA-256 fiscal audit chain.
 licenses:
@@ -51,4 +51,4 @@ Before opening the Pull Request on `awesome-selfhosted/awesome-selfhosted-data`:
 - [x] **Character Limit (`< 250` chars):** Description is `185` characters, ends with a period `.`, and contains no prohibited promotional words (*"fast"*, *"modern"*, *"best"*, *"lightweight"*, *"simple"*).
 - [x] **Valid Tags & Platforms:** Uses official `MIT` SPDX license identifier and valid platform tags (`Docker`, `Nodejs`) + official category tag (`Money, Budgeting & Management`).
 - [x] **Working Installation Docs:** Repository root includes [`Dockerfile`](../Dockerfile), [`docker-compose.yml`](../docker-compose.yml), [`.env.example`](../.env.example), and step-by-step self-hosting documentation in [`README.md`](../README.md).
-- [ ] **Repository Maturity Gate:** Verify `https://kasaos.dev/launch` DNS is live (or omit `website_url`/`demo_url` until pointed) and check `awesome-selfhosted` active maintenance window requirements before submitting one single-commit PR titled `Add KasaOS`.
+- [ ] **Repository Maturity Gate:** Verify `https://kasaos.space/launch` DNS is live (or omit `website_url`/`demo_url` until pointed) and check `awesome-selfhosted` active maintenance window requirements before submitting one single-commit PR titled `Add KasaOS`.

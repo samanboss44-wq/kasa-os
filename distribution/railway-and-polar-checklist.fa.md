@@ -6,7 +6,7 @@
 
 ## گام ۱: بالا آوردن نسخهٔ نمایشی عمومی (`Live Sandbox`)
 
-یک سرویس از مخزن `https://github.com/samanboss44-wq/kasa-os` روی سرور ابری خود مستقر کنید و دامنهٔ اصلی (برای نمونه `kasaos.dev`) را به پورت `3100` متصل کنید:
+یک سرویس از مخزن `https://github.com/samanboss44-wq/kasa-os` روی سرور ابری خود مستقر کنید و دامنهٔ اصلی (برای نمونه `kasaos.space`) را به پورت `3100` متصل کنید:
 
 ```env
 PORT=3100
@@ -65,7 +65,7 @@ KASA_LICENSE_SECRET=${{secret(32)}}
 
 ۱. در پنل `Polar.sh` به مسیر `Settings -> Webhooks -> Add Endpoint` بروید:
 
-- **آدرس وب‌هوک (`Endpoint URL`):** `https://kasaos.dev/api/webhooks/license`
+- **آدرس وب‌هوک (`Endpoint URL`):** `https://kasaos.space/api/webhooks/license`
 - **رویدادهای انتخابی (`Events`):** `order.created` و `subscription.active`
 
 ۲. کلید امضای وب‌هوک را کپی کنید و همراه با سه لینک خرید گام ۳ در متغیرهای محیطی سرور اصلی قرار دهید:
