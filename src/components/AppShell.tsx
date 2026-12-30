@@ -18,6 +18,7 @@ import {
   Menu,
   Moon,
   Package,
+  Plus,
   Rocket,
   Scale,
   Search,
@@ -77,6 +78,7 @@ const EXTRA_NAV_LABELS: Record<LocaleCode, Record<string, string>> = {
     "shell.auth.pinLogin": "PIN / Login",
     "shell.auth.switchedRole": "Switched active role to",
     "shell.auth.signedOut": "Signed out",
+    "shell.quickPos": "New Sale",
   },
   fa: {
     "shell.nav.outflows": "هزینه‌ها",
@@ -93,6 +95,7 @@ const EXTRA_NAV_LABELS: Record<LocaleCode, Record<string, string>> = {
     "shell.auth.pinLogin": "ورود / پین",
     "shell.auth.switchedRole": "تغییر نقش فعال به",
     "shell.auth.signedOut": "خروج انجام شد",
+    "shell.quickPos": "فروش سریع",
   },
   ar: {
     "shell.nav.outflows": "المصروفات",
@@ -109,6 +112,7 @@ const EXTRA_NAV_LABELS: Record<LocaleCode, Record<string, string>> = {
     "shell.auth.pinLogin": "دخول / PIN",
     "shell.auth.switchedRole": "تم تبديل الدور إلى",
     "shell.auth.signedOut": "تم تسجيل الخروج",
+    "shell.quickPos": "بيع سريع",
   },
   es: {
     "shell.nav.outflows": "Gastos",
@@ -125,6 +129,7 @@ const EXTRA_NAV_LABELS: Record<LocaleCode, Record<string, string>> = {
     "shell.auth.pinLogin": "PIN / Acceso",
     "shell.auth.switchedRole": "Rol activo cambiado a",
     "shell.auth.signedOut": "Sesión cerrada",
+    "shell.quickPos": "Venta Rápida",
   },
 };
 
@@ -199,47 +204,55 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     pathname === "/login" ||
     pathname.startsWith("/login/");
 
-  // Standalone Public Client Invoice Portal (/p/[token]), SaaS Launch Website (/launch), & Login (/login):
-  // Render children directly full-bleed without merchant sidebar/topbar, keeping theme/locale support
+  // Standalone Public Client Invoice Portal (/p/[token]), SaaS Launch Website (/launch), /compare, & Login (/login):
+  // Render children directly full-bleed without merchant sidebar/topbar.
+  // Only show floating bottom-end locale/theme controls on /p/ and /login (since /launch has its own top switcher and /compare is static per-locale).
   if (isStandaloneRoute) {
+    const showFloatingControls =
+      pathname.startsWith("/p/") ||
+      pathname === "/login" ||
+      pathname.startsWith("/login/");
+
     return (
       <div className="min-h-screen bg-kasa-canvas text-kasa-fg">
         {children}
 
-        <div
-          data-no-print="true"
-          className="no-print fixed bottom-4 end-4 z-40 flex items-center gap-1.5 rounded-full border border-kasa-border bg-kasa-surface/90 px-2.5 py-1.5 shadow-kasa-elevated backdrop-blur-md"
-        >
-          <div className="flex items-center gap-0.5 pe-1 border-e border-kasa-border">
-            {SUPPORTED_LOCALES.map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLocale(code)}
-                className={cn(
-                  "rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider transition-colors",
-                  locale === code
-                    ? "bg-kasa-accent text-white"
-                    : "text-kasa-muted hover:text-kasa-fg"
-                )}
-              >
-                {code}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? tr("common.lightMode") : tr("common.darkMode")}
-            className="flex h-6 w-6 items-center justify-center rounded-full text-kasa-muted hover:bg-kasa-panel hover:text-kasa-fg transition-colors"
+        {showFloatingControls && (
+          <div
+            data-no-print="true"
+            className="no-print fixed bottom-4 end-4 z-40 flex items-center gap-1.5 rounded-full border border-kasa-border bg-kasa-surface/90 px-2.5 py-1.5 shadow-kasa-elevated backdrop-blur-md whitespace-nowrap"
           >
-            {theme === "dark" ? (
-              <Sun className="h-3.5 w-3.5 text-amber-400" />
-            ) : (
-              <Moon className="h-3.5 w-3.5" />
-            )}
-          </button>
-        </div>
+            <div className="flex items-center gap-0.5 pe-1 border-e border-kasa-border">
+              {SUPPORTED_LOCALES.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLocale(code)}
+                  className={cn(
+                    "shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none uppercase tracking-wider transition-colors",
+                    locale === code
+                      ? "bg-kasa-accent text-white"
+                      : "text-kasa-muted hover:text-kasa-fg"
+                  )}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? tr("common.lightMode") : tr("common.darkMode")}
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-kasa-muted hover:bg-kasa-panel hover:text-kasa-fg transition-colors"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-3.5 w-3.5 text-amber-400" />
+              ) : (
+                <Moon className="h-3.5 w-3.5" />
+              )}
+            </button>
+          </div>
+        )}
 
         <Toaster
           richColors
@@ -618,19 +631,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {demoMode && (
           <div
             data-no-print="true"
-            className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-kasa-border bg-zinc-950 px-3 py-1.5 text-[11px] text-zinc-200 sm:px-6"
+            className="no-print flex items-center justify-between gap-2 overflow-x-auto border-b border-kasa-border bg-zinc-950 px-3 py-1.5 text-[11px] text-zinc-200 whitespace-nowrap sm:px-6"
           >
-            <div className="flex items-center gap-2 overflow-x-auto">
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="flex shrink-0 items-center gap-2">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2 py-1 font-semibold leading-none text-emerald-400 whitespace-nowrap">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
                 <span>{navLabel("shell.sandbox.badge")}</span>
               </span>
 
-              <span className="hidden text-zinc-400 sm:inline">
+              <span className="hidden shrink-0 leading-none text-zinc-400 whitespace-nowrap sm:inline">
                 {navLabel("shell.sandbox.roleLabel")}
               </span>
 
-              <div className="inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5">
+              <div className="inline-flex shrink-0 items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5 whitespace-nowrap">
                 {DEMO_ROLES.map((role) => {
                   const active = (user?.role ?? "OWNER") === role;
                   return (
@@ -640,7 +653,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       disabled={switchingRole !== null}
                       onClick={() => void handleRoleSwitch(role)}
                       className={cn(
-                        "rounded-md px-2 py-0.5 text-[11px] font-semibold transition",
+                        "shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold leading-none transition",
                         active
                           ? role === "ACCOUNTANT"
                             ? "bg-indigo-500 text-white shadow-xs"
@@ -657,32 +670,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
               {!isCashier ? (
                 <Link
                   href="/settings#license"
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition",
+                    "inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-bold leading-none uppercase tracking-wider whitespace-nowrap transition",
                     licenseTier !== "COMMUNITY"
                       ? "border-amber-400/40 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25"
                       : "border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-emerald-500/50 hover:text-white"
                   )}
                 >
-                  <Crown className="h-3 w-3" />
+                  <Crown className="h-3 w-3 shrink-0" />
                   <span>{licenseTier}</span>
                 </Link>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-full border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                  <Crown className="h-3 w-3" />
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-800 bg-zinc-900 px-2 py-1 text-[10px] font-bold leading-none uppercase tracking-wider text-zinc-400 whitespace-nowrap">
+                  <Crown className="h-3 w-3 shrink-0" />
                   <span>{licenseTier}</span>
                 </span>
               )}
 
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900 px-2 py-0.5 font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900 px-2 py-1 font-medium leading-none text-zinc-300 whitespace-nowrap transition hover:border-zinc-600 hover:text-white"
               >
-                <KeyRound className="h-3 w-3 text-emerald-400" />
+                <KeyRound className="h-3 w-3 shrink-0 text-emerald-400" />
                 <span>{navLabel("shell.auth.pinLogin")}</span>
               </Link>
             </div>
@@ -706,35 +719,46 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
 
             <div className="flex items-center gap-2 min-w-0">
-              <span className="truncate text-sm font-semibold tracking-tight text-kasa-fg">
+              <span className="truncate text-sm font-semibold leading-none tracking-tight text-kasa-fg whitespace-nowrap">
                 {navLabel(activeNav.labelKey)}
               </span>
               <button
                 type="button"
                 onClick={() => setOmniOpen(true)}
                 aria-label={tr("omni.title")}
-                className="inline-flex items-center gap-1 rounded-md border border-kasa-border bg-kasa-panel px-2 py-1 text-[11px] font-medium text-kasa-muted hover:border-kasa-accent/40 hover:text-kasa-fg md:hidden"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-kasa-border bg-kasa-panel px-2 py-1.5 text-[11px] font-medium leading-none text-kasa-muted whitespace-nowrap hover:border-kasa-accent/40 hover:text-kasa-fg md:hidden"
               >
-                <Command className="h-3 w-3 text-kasa-accent" />
+                <Command className="h-3 w-3 shrink-0 text-kasa-accent" />
                 <span>Ctrl+K</span>
               </button>
             </div>
           </div>
 
-          {/* End Cluster: Dual-Lens Switch, 4-Locale Pill, 5-Currency Selector, Theme Toggle */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* End Cluster: Quick POS Pill, Dual-Lens Switch, 4-Locale Pill, 5-Currency Selector, Theme Toggle */}
+          <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap sm:gap-2">
+            {/* 1-Click Quick POS Sale Action (Visible on every route except /pos) */}
+            {pathname !== "/pos" && !pathname.startsWith("/pos/") && (
+              <Link
+                href="/pos"
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-kasa-accent px-2.5 text-xs font-semibold leading-none text-white whitespace-nowrap shadow-xs transition hover:bg-kasa-accent-hover"
+              >
+                <Plus className="h-3.5 w-3.5 shrink-0" />
+                <span>{navLabel("shell.quickPos")}</span>
+              </Link>
+            )}
+
             {/* Signature Dual-Lens Segmented Switch */}
             {!isCashier && (
               <div
                 role="group"
                 aria-label="Dual-Lens View Switcher"
-                className="inline-flex items-center rounded-lg border border-kasa-border bg-kasa-panel p-0.5"
+                className="inline-flex shrink-0 items-center rounded-lg border border-kasa-border bg-kasa-panel p-0.5 whitespace-nowrap"
               >
                 <button
                   type="button"
                   onClick={() => setLens("OPERATOR")}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-all",
+                    "flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium leading-none whitespace-nowrap transition-all",
                     lens === "OPERATOR"
                       ? "bg-kasa-surface text-kasa-fg ring-1 ring-kasa-accent/45 shadow-[0_0_14px_rgba(16,185,129,0.22)]"
                       : "text-kasa-muted hover:text-kasa-fg"
@@ -742,13 +766,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <span
                     className={cn(
-                      "h-1.5 w-1.5 rounded-full transition-colors",
+                      "h-1.5 w-1.5 shrink-0 rounded-full transition-colors",
                       lens === "OPERATOR"
                         ? "bg-kasa-accent shadow-[0_0_6px_#10b981]"
                         : "bg-kasa-subtle/50"
                     )}
                   />
-                  <span className="hidden sm:inline">
+                  <span className="hidden whitespace-nowrap sm:inline">
                     {tr("shell.lens.operatorShort")}
                   </span>
                   <span className="sm:hidden">OP</span>
@@ -758,7 +782,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => setLens("ACCOUNTANT")}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-all",
+                    "flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium leading-none whitespace-nowrap transition-all",
                     lens === "ACCOUNTANT"
                       ? "bg-kasa-surface text-kasa-fg ring-1 ring-kasa-ledger/50 shadow-[0_0_14px_rgba(99,102,241,0.25)]"
                       : "text-kasa-muted hover:text-kasa-fg"
@@ -766,11 +790,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <Sparkles
                     className={cn(
-                      "h-3 w-3 transition-colors",
+                      "h-3 w-3 shrink-0 transition-colors",
                       lens === "ACCOUNTANT" ? "text-kasa-ledger" : "text-kasa-subtle"
                     )}
                   />
-                  <span className="hidden sm:inline">
+                  <span className="hidden whitespace-nowrap sm:inline">
                     {tr("shell.lens.accountantShort")}
                   </span>
                   <span className="sm:hidden">DR/CR</span>
@@ -782,7 +806,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div
               role="group"
               aria-label={tr("shell.language.label")}
-              className="hidden lg:inline-flex items-center rounded-lg border border-kasa-border bg-kasa-panel p-0.5"
+              className="hidden lg:inline-flex shrink-0 items-center rounded-lg border border-kasa-border bg-kasa-panel p-0.5 whitespace-nowrap"
             >
               {SUPPORTED_LOCALES.map((code: LocaleCode) => (
                 <button
@@ -790,7 +814,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => setLocale(code)}
                   className={cn(
-                    "rounded-md px-2 py-1 text-[11px] font-semibold uppercase tracking-wider transition-all",
+                    "shrink-0 whitespace-nowrap rounded-md px-2 py-1.5 text-[11px] font-semibold leading-none uppercase tracking-wider transition-all",
                     locale === code
                       ? "bg-kasa-surface text-kasa-fg shadow-sm ring-1 ring-kasa-border-strong/50"
                       : "text-kasa-muted hover:text-kasa-fg"
@@ -806,7 +830,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               aria-label={tr("shell.language.label")}
               value={locale}
               onChange={(e) => setLocale(e.target.value as LocaleCode)}
-              className="hidden sm:block lg:hidden h-8 rounded-lg border border-kasa-border bg-kasa-panel px-2 text-xs font-semibold uppercase text-kasa-fg focus:outline-none focus:ring-2 focus:ring-kasa-accent/30"
+              className="hidden sm:block lg:hidden h-8 shrink-0 whitespace-nowrap rounded-lg border border-kasa-border bg-kasa-panel px-2 text-xs font-semibold leading-none uppercase text-kasa-fg focus:outline-none focus:ring-2 focus:ring-kasa-accent/30"
             >
               {SUPPORTED_LOCALES.map((code) => (
                 <option key={code} value={code}>
@@ -820,7 +844,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               aria-label={tr("shell.currency.label")}
               value={currency}
               onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className="h-8 rounded-lg border border-kasa-border bg-kasa-panel px-2 text-xs font-semibold text-kasa-fg tabular-nums transition-colors hover:bg-kasa-panel-hover focus:outline-none focus:ring-2 focus:ring-kasa-accent/30"
+              className="h-8 shrink-0 whitespace-nowrap rounded-lg border border-kasa-border bg-kasa-panel px-2 text-xs font-semibold leading-none text-kasa-fg tabular-nums transition-colors hover:bg-kasa-panel-hover focus:outline-none focus:ring-2 focus:ring-kasa-accent/30"
             >
               {CURRENCY_OPTIONS.filter((opt) =>
                 (SUPPORTED_CURRENCIES as readonly string[]).includes(opt.code)
@@ -841,7 +865,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               title={
                 theme === "dark" ? tr("common.lightMode") : tr("common.darkMode")
               }
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-kasa-border bg-kasa-panel text-kasa-muted transition-colors hover:bg-kasa-panel-hover hover:text-kasa-fg focus:outline-none focus:ring-2 focus:ring-kasa-accent/30"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-kasa-border bg-kasa-panel text-kasa-muted transition-colors hover:bg-kasa-panel-hover hover:text-kasa-fg focus:outline-none focus:ring-2 focus:ring-kasa-accent/30"
             >
               {theme === "dark" ? (
                 <Sun className="h-4 w-4 text-amber-400" />

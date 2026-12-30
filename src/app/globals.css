@@ -10,6 +10,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Estedad";
+  src: url("/fonts/Estedad-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   /* Light Surface Hierarchy (Linear / Stripe / Mercury / Square inspired) */
@@ -87,6 +95,15 @@
   html[lang="fa"] body,
   html[lang="ar"] body {
     font-family: "Vazirmatn", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  [dir="rtl"] :is(h1, h2, h3) {
+    font-family: "Estedad", "Vazirmatn", sans-serif;
+    line-height: 1.38;
+  }
+
+  [dir="rtl"] :is(h1, h2, h3, h4, h5, h6, p, a, button, label, li, span, th, td):not([dir="ltr"]):not(.font-mono) {
+    letter-spacing: 0 !important;
   }
 }
 

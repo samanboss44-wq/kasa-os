@@ -40,6 +40,13 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
+        <link
+          rel="preload"
+          href="/fonts/Estedad-Variable.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <script
           dangerouslySetInnerHTML={{ __html: ZERO_FLICKER_INIT_SCRIPT }}
         />

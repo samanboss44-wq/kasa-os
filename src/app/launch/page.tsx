@@ -18,6 +18,7 @@ import {
   KeyRound,
   Layers,
   Lock,
+  Menu,
   Moon,
   Rocket,
   Scale,
@@ -26,6 +27,7 @@ import {
   Sparkles,
   Sun,
   Terminal,
+  X,
   Zap,
 } from "lucide-react";
 import { CheckoutModal } from "@/components/CheckoutModal";
@@ -143,12 +145,12 @@ interface LaunchCopy {
 
 const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
   en: {
-    navFeatures: "4 Moats",
+    navFeatures: "Architecture",
     navRoi: "3-Yr ROI",
     navPricing: "Pricing",
-    navDeploy: "1-Click Deploy",
-    navMigrate: "CSV & Fiscal Studio",
-    openApp: "Launch Live App",
+    navDeploy: "Self-Host",
+    navMigrate: "CSV Studio",
+    openApp: "Open App",
     heroBadge: "Open-Core POS · Invoicing · Cryptographic Double-Entry",
     heroTitleA: "Fast as a Register.",
     heroTitleB: "True as a General Ledger.",
@@ -281,12 +283,12 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     footerTagline: "Aurex v1.0 by Kasa — Open-Core International POS, Invoicing & Cryptographic Double-Entry Platform.",
   },
   fa: {
-    navFeatures: "۴ مزیت رقابتی",
-    navRoi: "محاسبه‌گر صرفه‌جویی",
+    navFeatures: "معماری",
+    navRoi: "صرفه‌جویی",
     navPricing: "تعرفه‌ها",
-    navDeploy: "نصب ۱-کلیکی",
-    navMigrate: "مهاجرت و گواهی مالی",
-    openApp: "ورود به برنامه زنده",
+    navDeploy: "نصب داکر",
+    navMigrate: "مهاجرت CSV",
+    openApp: "ورود به اپ",
     heroBadge: "پلتفرم متن‌باز صندوق فروش · فاکتور رسمی · حسابداری دوطرفه رمزنگاری‌شده",
     heroTitleA: "سریع مثل صندوق فروش.",
     heroTitleB: "دقیق مثل دفتر کل حسابداری.",
@@ -419,12 +421,12 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     footerTagline: "آئورکس (Aurex v1.0) محصول تیم کاسا — سیستم‌عامل متن‌باز صندوق فروش، صدور فاکتور و حسابداری دوطرفه بین‌المللی.",
   },
   ar: {
-    navFeatures: "المزايا الأربع",
-    navRoi: "حاسبة التوفير",
+    navFeatures: "المعمارية",
+    navRoi: "التوفير",
     navPricing: "الأسعار",
-    navDeploy: "نشر بنقرة واحدة",
-    navMigrate: "الترحيل والختم المالي",
-    openApp: "فتح التطبيق المباشر",
+    navDeploy: "التثبيت",
+    navMigrate: "استيراد CSV",
+    openApp: "فتح التطبيق",
     heroBadge: "نظام مفتوح النواة لنقاط البيع · الفوترة · المحاسبة المزدوجة المشفرة",
     heroTitleA: "سريع كجهاز الكاشير.",
     heroTitleB: "دقيق كدفتر الأستاذ العام.",
@@ -557,12 +559,12 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     footerTagline: "أوركس (Aurex v1.0) من تطوير Kasa — منصة مفتوحة النواة لنقاط البيع والفوترة والمحاسبة المزدوجة.",
   },
   es: {
-    navFeatures: "4 Ventajas",
-    navRoi: "ROI a 3 Años",
+    navFeatures: "Arquitectura",
+    navRoi: "Ahorro",
     navPricing: "Precios",
-    navDeploy: "Despliegue 1-Clic",
-    navMigrate: "Migración y Sello Fiscal",
-    openApp: "Abrir App en Vivo",
+    navDeploy: "Docker",
+    navMigrate: "Importar CSV",
+    openApp: "Abrir App",
     heroBadge: "POS Open-Core · Facturación · Partida Doble Criptográfica",
     heroTitleA: "Rápido como una Caja.",
     heroTitleB: "Exacto como un Libro Mayor.",
@@ -874,6 +876,8 @@ export default function LaunchPage() {
     router.push("/pos");
   };
 
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
   const kasaTeamLabel =
     locale === "fa"
       ? "محصول تیم کاسا — KasaOS.space"
@@ -883,6 +887,15 @@ export default function LaunchPage() {
       ? "Desarrollado por Kasa — KasaOS.space"
       : "By Kasa Team — KasaOS.space";
 
+  const kasaShortLabel =
+    locale === "fa"
+      ? "تیم کاسا"
+      : locale === "ar"
+      ? "فريق Kasa"
+      : locale === "es"
+      ? "por Kasa"
+      : "by Kasa";
+
   return (
     <div className="min-h-screen bg-kasa-canvas text-kasa-fg selection:bg-kasa-accent/20 selection:text-kasa-accent">
       {/* Subtle Ambient Top Grid Glow */}
@@ -891,73 +904,90 @@ export default function LaunchPage() {
         className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[520px] bg-[radial-gradient(ellipse_75%_50%_at_50%_-10%,rgba(16,185,129,0.16),rgba(99,102,241,0.06),transparent)]"
       />
 
-      {/* Sticky Glassmorphic Launch Header */}
-      <header className="sticky top-0 z-30 border-b border-kasa-border bg-kasa-surface/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-6">
-            <Link href="/launch" className="flex items-center gap-2.5">
-              <div className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-white shadow-sm">
-                <span className="text-xs font-bold tracking-tight">A</span>
+      {/* Sticky Glassmorphic Launch Header — Mathematically Centered, Zero-Wrap */}
+      <header className="sticky top-0 z-30 border-b border-kasa-border bg-kasa-surface/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          {/* Start Cluster */}
+          <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap lg:justify-self-start">
+            <Link
+              href="/launch"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap leading-none"
+            >
+              <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-white shadow-sm">
+                <span className="text-xs font-bold leading-none tracking-tight">A</span>
                 <span className="absolute -top-0.5 -end-0.5 flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-kasa-accent opacity-75" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-kasa-accent ring-2 ring-kasa-surface" />
                 </span>
               </div>
-              <div className="text-start">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-sm font-bold tracking-tight text-kasa-fg">
-                    Aurex
-                  </span>
-                  <span className="rounded-full border border-kasa-accent/30 bg-kasa-accent-soft px-2 py-0.5 text-[10px] font-semibold text-kasa-accent">
-                    Open-Core 1.0
-                  </span>
-                </div>
-              </div>
+              <span className="whitespace-nowrap text-sm font-bold leading-none tracking-tight text-kasa-fg">
+                Aurex
+              </span>
+              <span
+                dir="ltr"
+                className="shrink-0 whitespace-nowrap rounded-full border border-kasa-accent/30 bg-kasa-accent-soft px-2 py-0.5 font-mono text-[10px] font-semibold leading-none text-kasa-accent"
+              >
+                v1.0
+              </span>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-5 text-xs font-medium text-kasa-muted">
-              <a href="#moats" className="transition hover:text-kasa-fg">
-                {copy.navFeatures}
-              </a>
-              <a href="#roi" className="transition hover:text-kasa-fg">
-                {copy.navRoi}
-              </a>
-              <a href="#pricing" className="transition hover:text-kasa-fg">
-                {copy.navPricing}
-              </a>
-              <a href="#deploy" className="transition hover:text-kasa-fg">
-                {copy.navDeploy}
-              </a>
-              <Link
-                href="/onboarding"
-                className="inline-flex items-center gap-1 text-kasa-accent transition hover:underline"
-              >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>{copy.navMigrate}</span>
-              </Link>
-              <a
-                href="https://kasaos.space"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-kasa-border bg-kasa-panel/80 px-2.5 py-1 text-[11px] font-semibold text-kasa-fg transition hover:border-kasa-accent/45 hover:text-kasa-accent"
-              >
-                <Sparkles className="h-3 w-3 text-kasa-accent" />
-                <span>{kasaTeamLabel}</span>
-                <ExternalLink className="h-2.5 w-2.5 opacity-70" />
-              </a>
-            </nav>
+            <a
+              href="https://kasaos.space"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden xl:inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-kasa-border bg-kasa-panel/80 px-2.5 py-1 text-[11px] font-semibold leading-none text-kasa-muted transition hover:border-kasa-accent/45 hover:text-kasa-accent"
+            >
+              <Sparkles className="h-3 w-3 shrink-0 text-kasa-accent" />
+              <span>{kasaShortLabel}</span>
+              <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-75" />
+            </a>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* 4-Locale Switcher */}
-            <div className="hidden sm:inline-flex items-center rounded-lg border border-kasa-border bg-kasa-panel p-0.5">
+          {/* Center Cluster — Unified Single-Line Pill Dock */}
+          <nav className="hidden lg:inline-flex lg:justify-self-center items-center gap-1 rounded-full border border-kasa-border bg-kasa-panel/80 p-1 whitespace-nowrap">
+            <a
+              href="#moats"
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium leading-none text-kasa-muted transition hover:bg-kasa-surface hover:text-kasa-fg"
+            >
+              {copy.navFeatures}
+            </a>
+            <a
+              href="#roi"
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium leading-none text-kasa-muted transition hover:bg-kasa-surface hover:text-kasa-fg"
+            >
+              {copy.navRoi}
+            </a>
+            <a
+              href="#pricing"
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium leading-none text-kasa-muted transition hover:bg-kasa-surface hover:text-kasa-fg"
+            >
+              {copy.navPricing}
+            </a>
+            <a
+              href="#deploy"
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium leading-none text-kasa-muted transition hover:bg-kasa-surface hover:text-kasa-fg"
+            >
+              {copy.navDeploy}
+            </a>
+            <Link
+              href="/onboarding"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold leading-none text-kasa-accent transition hover:bg-kasa-accent-soft"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+              <span>{copy.navMigrate}</span>
+            </Link>
+          </nav>
+
+          {/* End Cluster */}
+          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap lg:justify-self-end">
+            <div className="hidden sm:inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-kasa-border bg-kasa-panel p-0.5">
               {SUPPORTED_LOCALES.map((code) => (
                 <button
                   key={code}
                   type="button"
                   onClick={() => setLocale(code)}
                   className={cn(
-                    "rounded-md px-2 py-1 text-[11px] font-semibold uppercase tracking-wider transition-all",
+                    "shrink-0 whitespace-nowrap rounded-md px-2 py-1.5 text-[11px] font-semibold uppercase leading-none tracking-wider transition-all",
                     locale === code
                       ? "bg-kasa-surface text-kasa-fg shadow-sm"
                       : "text-kasa-muted hover:text-kasa-fg"
@@ -972,7 +1002,7 @@ export default function LaunchPage() {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-kasa-border bg-kasa-panel text-kasa-muted transition hover:text-kasa-fg"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-kasa-border bg-kasa-panel text-kasa-muted transition hover:text-kasa-fg"
             >
               {theme === "dark" ? (
                 <Sun className="h-4 w-4 text-amber-400" />
@@ -983,13 +1013,112 @@ export default function LaunchPage() {
 
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-kasa-accent px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-kasa-accent-hover"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-kasa-accent px-3.5 text-xs font-semibold leading-none text-white shadow-sm transition hover:bg-kasa-accent-hover"
             >
               <span>{copy.openApp}</span>
-              <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 rtl:rotate-180" />
             </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen((prev) => !prev)}
+              aria-expanded={mobileNavOpen}
+              aria-label="Toggle navigation menu"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-kasa-border bg-kasa-panel text-kasa-muted transition hover:text-kasa-fg lg:hidden"
+            >
+              {mobileNavOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Collapsible Mobile / Tablet Navigation Drawer */}
+        {mobileNavOpen && (
+          <div className="border-t border-kasa-border bg-kasa-surface/95 px-4 py-4 backdrop-blur-xl lg:hidden">
+            <div className="mx-auto max-w-7xl space-y-3">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <a
+                  href="#moats"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="whitespace-nowrap rounded-xl border border-kasa-border bg-kasa-panel/70 px-3 py-2.5 text-xs font-medium text-kasa-fg"
+                >
+                  {copy.navFeatures}
+                </a>
+                <a
+                  href="#roi"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="whitespace-nowrap rounded-xl border border-kasa-border bg-kasa-panel/70 px-3 py-2.5 text-xs font-medium text-kasa-fg"
+                >
+                  {copy.navRoi}
+                </a>
+                <a
+                  href="#pricing"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="whitespace-nowrap rounded-xl border border-kasa-border bg-kasa-panel/70 px-3 py-2.5 text-xs font-medium text-kasa-fg"
+                >
+                  {copy.navPricing}
+                </a>
+                <a
+                  href="#deploy"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="whitespace-nowrap rounded-xl border border-kasa-border bg-kasa-panel/70 px-3 py-2.5 text-xs font-medium text-kasa-fg"
+                >
+                  {copy.navDeploy}
+                </a>
+                <Link
+                  href="/onboarding"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-kasa-accent/35 bg-kasa-accent-soft px-3 py-2.5 text-xs font-semibold text-kasa-accent"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                  <span>{copy.navMigrate}</span>
+                </Link>
+                <a
+                  href="https://kasaos.space"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-kasa-border bg-kasa-panel px-3 py-2.5 text-xs font-semibold text-kasa-fg"
+                >
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-kasa-accent" />
+                  <span>{kasaShortLabel}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0 opacity-75" />
+                </a>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-1 sm:hidden">
+                <div className="inline-flex items-center rounded-lg border border-kasa-border bg-kasa-panel p-0.5">
+                  {SUPPORTED_LOCALES.map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setLocale(code)}
+                      className={cn(
+                        "whitespace-nowrap rounded-md px-2.5 py-1.5 text-[11px] font-semibold uppercase leading-none",
+                        locale === code
+                          ? "bg-kasa-surface text-kasa-fg shadow-sm"
+                          : "text-kasa-muted hover:text-kasa-fg"
+                      )}
+                    >
+                      {code}
+                    </button>
+                  ))}
+                </div>
+                <a
+                  href="https://kasaos.space"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-semibold text-kasa-accent whitespace-nowrap"
+                >
+                  KasaOS.space ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       <main className="relative z-10 mx-auto max-w-6xl space-y-24 px-4 py-12 sm:px-6 sm:py-16">

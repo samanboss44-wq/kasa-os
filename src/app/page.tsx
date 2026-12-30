@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Activity,
   AlertTriangle,
   ArrowUpRight,
   BookOpen,
@@ -17,7 +16,6 @@ import {
   Layers,
   Package,
   RefreshCw,
-  Scale,
   ShieldCheck,
   Sparkles,
   Store,
@@ -412,12 +410,36 @@ export default function LivePulseDashboardPage() {
   const {
     locale,
     lens,
-    setLens,
     setOmniOpen,
     fmtMoney,
     fmtDate,
     workspaceName,
   } = useKasa();
+
+  const quickActions =
+    locale === "fa"
+      ? {
+          pos: "صندوق فروش سریع (POS)",
+          omni: "صدور فاکتور آنی (Ctrl+K)",
+          csv: "ورود کالا (CSV) و راه‌اندازی",
+        }
+      : locale === "ar"
+      ? {
+          pos: "صندوق البيع السريع",
+          omni: "فاتورة فورية (Ctrl+K)",
+          csv: "استيراد CSV والإعداد",
+        }
+      : locale === "es"
+      ? {
+          pos: "Abrir Caja POS",
+          omni: "Factura Rápida (Ctrl+K)",
+          csv: "Importar CSV",
+        }
+      : {
+          pos: "Open POS Register",
+          omni: "Quick Invoice (Ctrl+K)",
+          csv: "Import CSV / Setup",
+        };
 
   const copy = UI_COPY[locale] ?? UI_COPY.en;
 
@@ -575,59 +597,39 @@ export default function LivePulseDashboardPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Quick Dual-Lens Switcher */}
-          <div className="inline-flex rounded-lg border border-kasa-border bg-kasa-panel p-0.5">
-            <button
-              type="button"
-              onClick={() => setLens("OPERATOR")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-                lens === "OPERATOR"
-                  ? "bg-kasa-accent text-white shadow-sm"
-                  : "text-kasa-muted hover:text-kasa-fg"
-              }`}
-            >
-              <Activity className="h-3.5 w-3.5" />
-              {copy.operatorLensBtn}
-            </button>
-            <button
-              type="button"
-              onClick={() => setLens("ACCOUNTANT")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-                lens === "ACCOUNTANT"
-                  ? "bg-kasa-ledger text-white shadow-sm"
-                  : "text-kasa-muted hover:text-kasa-fg"
-              }`}
-            >
-              <Scale className="h-3.5 w-3.5" />
-              {copy.accountantLensBtn}
-            </button>
-          </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/pos"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-kasa-accent px-3.5 text-xs font-semibold leading-none text-white whitespace-nowrap shadow-sm transition hover:bg-kasa-accent-hover"
+          >
+            <Store className="h-3.5 w-3.5 shrink-0" />
+            <span>{quickActions.pos}</span>
+          </Link>
 
           <button
             type="button"
             onClick={() => setOmniOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-kasa-border bg-kasa-surface px-3 py-1.5 text-xs font-medium text-kasa-fg shadow-kasa-card transition hover:bg-kasa-panel"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-kasa-border-strong bg-kasa-surface px-3.5 text-xs font-semibold leading-none text-kasa-fg whitespace-nowrap shadow-kasa-card transition hover:bg-kasa-panel"
           >
-            <Terminal className="h-3.5 w-3.5 text-kasa-accent" />
-            <span>{copy.openOmni}</span>
-            <kbd className="kasa-kbd">Ctrl K</kbd>
+            <Terminal className="h-3.5 w-3.5 shrink-0 text-kasa-accent" />
+            <span>{quickActions.omni}</span>
           </button>
 
           <Link
-            href="/pos"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-kasa-accent px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-kasa-accent-hover"
+            href="/onboarding"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-kasa-border bg-kasa-panel/70 px-3.5 text-xs font-medium leading-none text-kasa-fg whitespace-nowrap transition hover:border-kasa-accent/45 hover:bg-kasa-surface"
           >
-            <Store className="h-3.5 w-3.5" />
-            <span>{copy.openPos}</span>
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-kasa-accent" />
+            <span>{quickActions.csv}</span>
           </Link>
 
           <button
             type="button"
             onClick={() => void loadPulse()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-kasa-border bg-kasa-surface px-2.5 py-2 text-xs font-medium text-kasa-muted transition hover:bg-kasa-panel hover:text-kasa-fg disabled:opacity-50"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-kasa-border bg-kasa-surface text-xs font-medium text-kasa-muted transition hover:bg-kasa-panel hover:text-kasa-fg disabled:opacity-50"
             title={copy.refresh}
+            aria-label={copy.refresh}
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           </button>
