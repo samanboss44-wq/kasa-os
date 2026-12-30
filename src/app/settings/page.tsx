@@ -85,7 +85,7 @@ const SETTINGS_COPY = {
     capActive: "Active",
     capCommunity: "Powered-by Badge",
     capProOnly: "Pro / Agency",
-    licensePlaceholder: "Paste KASA-PRO-... or KASA-AGENCY-... key",
+    licensePlaceholder: "Paste AUREX-PRO-... or AUREX-AGENCY-... key",
     activateBtn: "Activate License",
     activatingBtn: "Verifying...",
     deactivateBtn: "Deactivate / Revert to Community",
@@ -114,7 +114,7 @@ const SETTINGS_COPY = {
     themeMinimal: "Minimal (Swiss Typography Grid)",
     themeThermal: "Thermal (80mm POS Receipt)",
     saveProfileBtn: "Save Workspace Settings",
-    savedBanner: "Workspace settings saved and applied across KasaOS.",
+    savedBanner: "Workspace settings saved and applied across Aurex.",
     taxCardTitle: "Tax Rules Manager",
     taxCardSub:
       "Define standard, reduced, or tax-exempt rates selectable on catalog items and invoices.",
@@ -150,13 +150,13 @@ const SETTINGS_COPY = {
     tierPro: "PRO — سفیدبرچسب دائمی (White-Label)",
     tierAgency: "AGENCY — چندفروشگاهی نامحدود",
     licensedToLabel: "ثبت‌شده به نام",
-    capWhiteLabel: "درگاه مشتری بدون نشان KasaOS",
+    capWhiteLabel: "درگاه مشتری بدون نشان Aurex",
     capFiscalCert: "گواهی رسمی مالی امضاشده SHA-256",
     capMaxWorkspaces: "سقف محیط‌های کاری",
     capActive: "فعال",
-    capCommunity: "نمایش نشان KasaOS",
+    capCommunity: "نمایش نشان Aurex",
     capProOnly: "ویژه Pro / Agency",
-    licensePlaceholder: "کلید KASA-PRO-... یا KASA-AGENCY-... را وارد کنید",
+    licensePlaceholder: "کلید AUREX-PRO-... یا AUREX-AGENCY-... را وارد کنید",
     activateBtn: "فعال‌سازی لایسنس",
     activatingBtn: "در حال بررسی...",
     deactivateBtn: "غیرفعال‌سازی / بازگشت به Community",
@@ -164,7 +164,7 @@ const SETTINGS_COPY = {
     previewPortalBtn: "مشاهده درگاه مشتری (/p/kasa-pub-inv-1002)",
     upgradeHeadline: "ارتقا به لایسنس دائمی White-Label و گواهی رسمی مالی",
     upgradeSub:
-      "پرداخت یک‌باره مادام‌العمر — حذف نشان KasaOS، صدور گواهی حسابرسی SHA-256 و اعتبارسنجی کاملاً آفلاین.",
+      "پرداخت یک‌باره مادام‌العمر — حذف نشان Aurex، صدور گواهی حسابرسی SHA-256 و اعتبارسنجی کاملاً آفلاین.",
     buyProCta: "Buy Pro Lifetime ($199) · خرید Pro",
     buyAgencyCta: "Buy Agency ($599) · خرید Agency",
     licenseActivatedBanner: "لایسنس تایید شد و قابلیت‌های White-Label فعال گردید.",
@@ -225,9 +225,9 @@ const SETTINGS_COPY = {
     capFiscalCert: "شهادة مالية موقعة SHA-256",
     capMaxWorkspaces: "الحد الأقصى لمساحات العمل",
     capActive: "مفعّل",
-    capCommunity: "شارة KasaOS مفعّلة",
+    capCommunity: "شارة Aurex مفعّلة",
     capProOnly: "Pro / Agency",
-    licensePlaceholder: "ألصق مفتاح KASA-PRO-... أو KASA-AGENCY-...",
+    licensePlaceholder: "ألصق مفتاح AUREX-PRO-... أو AUREX-AGENCY-...",
     activateBtn: "تفعيل الترخيص",
     activatingBtn: "جارٍ التحقق...",
     deactivateBtn: "إلغاء التفعيل / العودة إلى Community",
@@ -235,7 +235,7 @@ const SETTINGS_COPY = {
     previewPortalBtn: "معاينة بوابة العميل (/p/kasa-pub-inv-1002)",
     upgradeHeadline: "الترقية إلى العلامة البيضاء مدى الحياة والشهادات المالية الموقعة",
     upgradeSub:
-      "ترخيص مشفر لمرة واحدة — يزيل شارة KasaOS ويفعّل شهادات التدقيق SHA-256 دون اتصال خارجي.",
+      "ترخيص مشفر لمرة واحدة — يزيل شارة Aurex ويفعّل شهادات التدقيق SHA-256 دون اتصال خارجي.",
     buyProCta: "Buy Pro Lifetime ($199) · شراء Pro",
     buyAgencyCta: "Buy Agency ($599) · شراء Agency",
     licenseActivatedBanner: "تم تفعيل الترخيص وإتاحة مزايا العلامة البيضاء.",
@@ -295,9 +295,9 @@ const SETTINGS_COPY = {
     capFiscalCert: "Certificado Fiscal Firmado SHA-256",
     capMaxWorkspaces: "Máx. Espacios",
     capActive: "Activo",
-    capCommunity: "Insignia KasaOS",
+    capCommunity: "Insignia Aurex",
     capProOnly: "Pro / Agency",
-    licensePlaceholder: "Pega tu clave KASA-PRO-... o KASA-AGENCY-...",
+    licensePlaceholder: "Pega tu clave AUREX-PRO-... o AUREX-AGENCY-...",
     activateBtn: "Activar Licencia",
     activatingBtn: "Verificando...",
     deactivateBtn: "Desactivar / Volver a Community",
@@ -305,7 +305,7 @@ const SETTINGS_COPY = {
     previewPortalBtn: "Ver Portal de Cliente (/p/kasa-pub-inv-1002)",
     upgradeHeadline: "Actualiza a Marca Blanca Vitalicia y Certificados Fiscales Firmados",
     upgradeSub:
-      "Licencia criptográfica de pago único — elimina la insignia KasaOS y activa certificados SHA-256 100% offline.",
+      "Licencia criptográfica de pago único — elimina la insignia Aurex y activa certificados SHA-256 100% offline.",
     buyProCta: "Comprar Pro Vitalicio ($199)",
     buyAgencyCta: "Comprar Agency ($599)",
     licenseActivatedBanner: "Licencia verificada y funciones de marca blanca activadas.",
@@ -326,7 +326,7 @@ const SETTINGS_COPY = {
     themeMinimal: "Minimal (Cuadrícula Suiza A4)",
     themeThermal: "Thermal (Ticket Térmico 80mm)",
     saveProfileBtn: "Guardar Ajustes del Espacio",
-    savedBanner: "Ajustes guardados y aplicados en todo KasaOS.",
+    savedBanner: "Ajustes guardados y aplicados en todo Aurex.",
     taxCardTitle: "Gestor de Reglas de Impuestos",
     taxCardSub:
       "Define tasas estándar, reducidas o exentas seleccionables en el catálogo y TPV.",
@@ -607,7 +607,7 @@ export default function SettingsPage() {
 
       const snapshot = {
         exportedAt: new Date().toISOString(),
-        platform: "KasaOS Open-Core",
+        platform: "Aurex Open-Core",
         workspace: wsRes.ok ? await wsRes.json() : null,
         catalog: itemsRes.ok ? await itemsRes.json() : null,
         contacts: contactsRes.ok ? await contactsRes.json() : null,
@@ -622,7 +622,7 @@ export default function SettingsPage() {
       const anchor = document.createElement("a");
       const day = new Date().toISOString().slice(0, 10);
       anchor.href = url;
-      anchor.download = `kasaos-workspace-${day}.json`;
+      anchor.download = `aurex-workspace-${day}.json`;
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();

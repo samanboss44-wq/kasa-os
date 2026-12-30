@@ -571,7 +571,7 @@ describe("KasaOS Backend REST API & Double-Entry Accounting Integration", () => 
       expect(webhookJson.ok).toBe(true);
       expect(webhookJson.tier).toBe("PRO");
       expect(webhookJson.email).toBe("founder@ateliernorth.co");
-      expect(webhookJson.licenseKey).toMatch(/^KASA-PRO-/);
+      expect(webhookJson.licenseKey).toMatch(/^AUREX-PRO-/);
       mintedProKey = webhookJson.licenseKey;
     } finally {
       if (prevPolarSecret === undefined) delete process.env.POLAR_WEBHOOK_SECRET;
@@ -581,7 +581,7 @@ describe("KasaOS Backend REST API & Double-Entry Accounting Integration", () => 
     // Activate PRO license via /api/license
     const badLicenseRes = await postLicense(
       jsonReq("http://localhost:3100/api/license", "POST", {
-        licenseKey: "KASA-PRO-invalid-0000000000000000",
+        licenseKey: "AUREX-PRO-invalid-0000000000000000",
       })
     );
     expect(badLicenseRes.status).toBe(400);

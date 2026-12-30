@@ -52,7 +52,7 @@ export function handleApiError(error: unknown, fallbackStatus = 500) {
   if (error instanceof LedgerBalanceError) {
     return NextResponse.json({ error: error.message }, { status: 422 });
   }
-  console.error("[KasaOS API Error]", error);
+  console.error("[Aurex API Error]", error);
   return NextResponse.json(
     {
       error:
@@ -63,7 +63,7 @@ export function handleApiError(error: unknown, fallbackStatus = 500) {
 }
 
 /**
- * Resolve active KasaOS workspace (`slug: "studio-kasa"` or first available).
+ * Resolve active Aurex workspace (`slug: "studio-kasa"` or first available).
  * Auto-initializes default workspace + 14 system accounts if DB is completely empty.
  */
 export async function getDefaultWorkspace(tx: PrismaTx = prisma) {

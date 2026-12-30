@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
   ArrowUpRight,
@@ -149,7 +148,7 @@ const PORTAL_STRINGS: Record<LocaleCode, Record<string, string>> = {
       "Thank you! Your balance is settled in full and recorded on the double-entry ledger.",
     loading: "Loading secure client portal...",
     notFound: "This document link could not be found or has expired.",
-    poweredBy: "Powered by KasaOS — Fast POS & Double-Entry Accounting",
+    poweredBy: "Powered by Aurex · Kasa — Fast POS & Double-Entry Accounting",
   },
   fa: {
     verifiedBadge: "سند دیجیتال تاییدشده",
@@ -197,7 +196,7 @@ const PORTAL_STRINGS: Record<LocaleCode, Record<string, string>> = {
       "سپاسگزاریم! صورتحساب شما به‌طور کامل تسویه و در سیستم مالی ثبت گردید.",
     loading: "در حال بارگذاری پورتال امن مشتری...",
     notFound: "لینک سند یافت نشد یا منقضی شده است.",
-    poweredBy: "Powered by KasaOS — صندوق فروش سریع و حسابداری دوطرفه",
+    poweredBy: "Powered by Aurex · Kasa — صندوق فروش سریع و حسابداری دوطرفه",
   },
   ar: {
     verifiedBadge: "مستند رقمي موثّق",
@@ -245,7 +244,7 @@ const PORTAL_STRINGS: Record<LocaleCode, Record<string, string>> = {
       "شكراً لك! تمت تسوية الفاتورة بالكامل وتوثيقها في السجل المحاسبي.",
     loading: "جاري تحميل بوابة العميل الآمنة...",
     notFound: "تعذر العثور على رابط المستند.",
-    poweredBy: "Powered by KasaOS — نقاط بيع سريعة ومحاسبة قيد مزدوج",
+    poweredBy: "Powered by Aurex · Kasa — نقاط بيع سريعة ومحاسبة قيد مزدوج",
   },
   es: {
     verifiedBadge: "Documento Digital Verificado",
@@ -293,7 +292,7 @@ const PORTAL_STRINGS: Record<LocaleCode, Record<string, string>> = {
       "¡Gracias! Tu factura ha quedado saldada y registrada en contabilidad.",
     loading: "Cargando portal seguro del cliente...",
     notFound: "No se encontró este enlace de documento.",
-    poweredBy: "Powered by KasaOS — TPV Rápido y Contabilidad de Partida Doble",
+    poweredBy: "Powered by Aurex · Kasa — TPV Rápido y Contabilidad de Partida Doble",
   },
 };
 
@@ -992,16 +991,18 @@ export default function PublicClientPortalPage() {
               workspace?.licenseTier === "AGENCY"
         ) && (
           <footer className="no-print pt-3 flex justify-center">
-            <Link
-              href="/launch"
+            <a
+              href="https://kasaos.space"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-2.5 rounded-full border border-kasa-border bg-kasa-surface/90 px-4 py-2 text-xs font-medium text-kasa-muted shadow-kasa-card transition hover:border-kasa-accent/50 hover:text-kasa-fg"
             >
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-zinc-950 text-[10px] font-bold text-white dark:bg-zinc-900 border border-zinc-800">
-                K
+                A
               </span>
               <span>{s.poweredBy}</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-kasa-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
+            </a>
           </footer>
         )}
       </div>

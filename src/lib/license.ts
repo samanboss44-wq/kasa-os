@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 export type LicenseTier = "COMMUNITY" | "PRO" | "AGENCY";
 export type PaidLicenseTier = "PRO" | "AGENCY";
+export type LicenseKeyPrefix = "AUREX" | "KASA";
 
 export interface LicenseCapabilities {
   tier: LicenseTier;
@@ -45,12 +46,13 @@ function resolveLicenseSecret(override?: string): string {
 }
 
 function computeSignatureHex16(
+  prefix: LicenseKeyPrefix,
   tier: PaidLicenseTier,
   payloadB64Url: string,
   secret: string
 ): string {
   return createHmac("sha256", secret)
-    .update(`KASA-${tier}-${payloadB64Url}`, "utf8")
+    .update(`${prefix}-${tier}-${payloadB64Url}`, "utf8")
     .digest("hex")
     .slice(0, 16)
     .toLowerCase();
@@ -92,11 +94,8 @@ export function getLicenseCapabilities(
 }
 
 /**
- * Deterministic HMAC-SHA256 offline license key generator.
- * Produces `KASA-PRO-<payloadB64Url>-<sigHex16>` or `KASA-AGENCY-<payloadB64Url>-<sigHex16>`.
- *
- * Documented Demo Inspection Key (with default dev secret, tier=PRO, email=buyer@example.com, orgName="Studio"):
- * `KASA-PRO-eyJ2IjoxLCJ0aWVyIjoiUFJPIiwiZW1haWwiOiJidXllckBleGFtcGxlLmNvbSIsIm9yZyI6IlN0dWRpbyJ9-9f599bc9166177fa`
+ * Deterministic HMAC-SHA256 offline Aurex (by Kasa) license key generator.
+ * Produces `AUREX-PRO-<payloadB64Url>-<sigHex16>` or `AUREX-AGENCY-<payloadB64Url>-<sigHex16>`.
  */
 export function issueLicenseKey(params: IssueLicenseKeyParams): string {
   if (params.tier !== "PRO" && params.tier !== "AGENCY") {
@@ -124,16 +123,18 @@ export function issueLicenseKey(params: IssueLicenseKeyParams): string {
     "base64url"
   );
   const sigHex16 = computeSignatureHex16(
+    "AUREX",
     params.tier,
     payloadB64Url,
     resolveLicenseSecret(params.secret)
   );
 
-  return `KASA-${params.tier}-${payloadB64Url}-${sigHex16}`;
+  return `AUREX-${params.tier}-${payloadB64Url}-${sigHex16}`;
 }
 
 /**
- * Verify an offline cryptographic KasaOS license key without external network calls.
+ * Verify an offline cryptographic Aurex license key without external network calls.
+ * Accepts both current `AUREX-(PRO|AGENCY)-...` keys and legacy `KASA-(PRO|AGENCY)-...` keys.
  */
 export function verifyLicenseKey(
   key: string,
@@ -155,20 +156,23 @@ export function verifyLicenseKey(
   }
 
   const trimmed = key.trim();
-  const match = /^KASA-(PRO|AGENCY)-([A-Za-z0-9_-]+)-([0-9a-fA-F]{16})$/.exec(
-    trimmed
-  );
+  const match =
+    /^(AUREX|KASA)-(PRO|AGENCY)-([A-Za-z0-9_-]+)-([0-9a-fA-F]{16})$/.exec(
+      trimmed
+    );
   if (!match) {
     return communityFallback(
-      "Malformed license key format (expected KASA-PRO-<payload>-<sig16> or KASA-AGENCY-<payload>-<sig16>)."
+      "Malformed license key format (expected AUREX-PRO-<payload>-<sig16> or AUREX-AGENCY-<payload>-<sig16>)."
     );
   }
 
-  const prefixTier = match[1] as PaidLicenseTier;
-  const payloadB64Url = match[2];
-  const providedSigHex16 = match[3].toLowerCase();
+  const brandPrefix = match[1] as LicenseKeyPrefix;
+  const prefixTier = match[2] as PaidLicenseTier;
+  const payloadB64Url = match[3];
+  const providedSigHex16 = match[4].toLowerCase();
 
   const expectedSigHex16 = computeSignatureHex16(
+    brandPrefix,
     prefixTier,
     payloadB64Url,
     resolveLicenseSecret(secretOverride)
@@ -222,7 +226,7 @@ export function verifyLicenseKey(
 }
 
 /**
- * Deterministic demo inspection key (valid under default dev KASA_LICENSE_SECRET).
+ * Deterministic demo inspection keys (`AUREX-PRO-*` / `AUREX-AGENCY-*`, valid under default dev KASA_LICENSE_SECRET).
  */
 export const DEMO_INSPECTION_PRO_KEY = issueLicenseKey({
   tier: "PRO",

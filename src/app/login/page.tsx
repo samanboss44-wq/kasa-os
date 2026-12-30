@@ -41,7 +41,7 @@ interface LoginCopy {
 const LOGIN_COPY: Record<LocaleCode, LoginCopy> = {
   en: {
     backToWorkspace: "Back to Workspace",
-    title: "Sign in to KasaOS",
+    title: "Sign in to Aurex",
     subtitle: "Operator POS PIN pad or workspace email & password",
     tabPin: "Quick PIN Pad",
     tabEmail: "Email & Password",
@@ -61,7 +61,7 @@ const LOGIN_COPY: Record<LocaleCode, LoginCopy> = {
   },
   fa: {
     backToWorkspace: "بازگشت به محیط کاری",
-    title: "ورود به سیستم KasaOS",
+    title: "ورود به سیستم آئورکس — Aurex",
     subtitle: "ورود سریع صندوقدار با رمز ۴ رقمی یا ایمیل و گذرواژه",
     tabPin: "پین‌کد سریع",
     tabEmail: "ایمیل و رمز عبور",
@@ -81,7 +81,7 @@ const LOGIN_COPY: Record<LocaleCode, LoginCopy> = {
   },
   ar: {
     backToWorkspace: "العودة لمساحة العمل",
-    title: "تسجيل الدخول إلى KasaOS",
+    title: "تسجيل الدخول إلى أوركس — Aurex",
     subtitle: "لوحة رمز PIN السريع أو البريد الإلكتروني وكلمة المرور",
     tabPin: "رمز PIN السريع",
     tabEmail: "البريد وكلمة المرور",
@@ -101,7 +101,7 @@ const LOGIN_COPY: Record<LocaleCode, LoginCopy> = {
   },
   es: {
     backToWorkspace: "Volver al Espacio",
-    title: "Iniciar sesión en KasaOS",
+    title: "Iniciar sesión en Aurex",
     subtitle: "Teclado PIN rápido de TPV o correo y contraseña",
     tabPin: "Teclado PIN",
     tabEmail: "Email y Clave",
@@ -283,7 +283,7 @@ export default function LoginPage() {
           {/* Brand Header */}
           <div className="flex items-center gap-3">
             <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 text-white shadow-sm">
-              <span className="text-sm font-bold">K</span>
+              <span className="text-sm font-bold">A</span>
               <span className="absolute -top-0.5 -end-0.5 h-2.5 w-2.5 rounded-full bg-kasa-accent ring-2 ring-kasa-surface" />
             </div>
             <div className="text-start">

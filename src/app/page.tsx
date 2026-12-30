@@ -450,7 +450,7 @@ export default function LivePulseDashboardPage() {
         setItems(Array.isArray(itemJson.items) ? itemJson.items : []);
       }
     } catch (err) {
-      console.error("Failed to fetch KasaOS Pulse data:", err);
+      console.error("Failed to fetch Aurex Pulse data:", err);
     } finally {
       setLoading(false);
     }

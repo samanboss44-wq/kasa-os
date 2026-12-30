@@ -422,7 +422,7 @@ describe("Zero-Middleman On-Chain USDT/USDC Verifier & Replay Protection", () =>
     const firstJson = await firstRes.json();
     expect(firstJson.ok).toBe(true);
     expect(firstJson.tier).toBe("PRO");
-    expect(firstJson.licenseKey).toMatch(/^KASA-PRO-/);
+    expect(firstJson.licenseKey).toMatch(/^AUREX-PRO-/);
     expect(verifyLicenseKey(firstJson.licenseKey).valid).toBe(true);
     expect(firstJson.onChain).toEqual({
       network: "TRC20",

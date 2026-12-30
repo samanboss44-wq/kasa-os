@@ -734,7 +734,7 @@ export async function seedStudioKasaDemoData(
       totalMinor: inv3Calc.totalMinor,
       paidMinor: inv3DepositMinor,
       publicToken: `${tokenPrefix}-inv-1003`,
-      notes: "50% studio milestone deposit received; balance payable via KasaOS Client Portal.",
+      notes: "50% studio milestone deposit received; balance payable via Aurex Client Portal.",
       issuedAt: new Date(now.getTime() - 2 * 86400_000),
       dueAt: new Date(now.getTime() + 12 * 86400_000),
       lines: {

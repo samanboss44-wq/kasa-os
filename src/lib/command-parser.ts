@@ -167,7 +167,7 @@ function parseItemSegment(
 }
 
 /**
- * Parse KasaOS's signature OmniBar natural transaction & command syntax.
+ * Parse Aurex's signature OmniBar natural transaction & command syntax.
  *
  * Examples:
  * - `+ 3x Espresso, 2x Flat White @Sarah -10%`

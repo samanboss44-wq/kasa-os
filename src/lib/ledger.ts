@@ -64,7 +64,7 @@ export interface ValidatedJournalLineDraft {
 }
 
 /**
- * Pure validator enforcing KasaOS's core double-entry invariant:
+ * Pure validator enforcing Aurex's core double-entry invariant:
  * - Every line has non-negative integer minor units
  * - No single line has both debit > 0 and credit > 0
  * - Total debits === Total credits > 0

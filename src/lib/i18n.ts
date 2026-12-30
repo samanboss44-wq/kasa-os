@@ -85,7 +85,7 @@ export type TranslationKey = keyof (typeof DICTIONARY)["en"];
 
 export const DICTIONARY = {
   en: {
-    "app.name": "KasaOS",
+    "app.name": "Aurex",
     "app.tagline": "POS, Invoicing & Double-Entry Accounting",
     "nav.dashboard": "Overview",
     "nav.pos": "POS Register",
@@ -144,7 +144,7 @@ export const DICTIONARY = {
     "common.lightMode": "Light Mode",
   },
   fa: {
-    "app.name": "کاسا او‌اس",
+    "app.name": "آئورکس",
     "app.tagline": "صندوق فروش، صدور فاکتور و حسابداری دوطرفه",
     "nav.dashboard": "نمای کلی",
     "nav.pos": "صندوق فروش (POS)",
@@ -203,7 +203,7 @@ export const DICTIONARY = {
     "common.lightMode": "حالت روشن",
   },
   ar: {
-    "app.name": "كاسا أو إس",
+    "app.name": "أوركس",
     "app.tagline": "نقاط البيع، الفوترة والمحاسبة مزدوجة القيد",
     "nav.dashboard": "نظرة عامة",
     "nav.pos": "نقطة البيع (POS)",
@@ -262,7 +262,7 @@ export const DICTIONARY = {
     "common.lightMode": "الوضع الفاتح",
   },
   es: {
-    "app.name": "KasaOS",
+    "app.name": "Aurex",
     "app.tagline": "TPV, Facturación y Contabilidad de Partida Doble",
     "nav.dashboard": "Resumen",
     "nav.pos": "Caja TPV",

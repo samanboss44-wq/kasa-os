@@ -537,7 +537,7 @@ export default function OnboardingMoatPage() {
       Object.keys(integrity.auditCertificate).length > 0
         ? integrity.auditCertificate
         : {
-            platform: "KasaOS Cryptographic Fiscal Engine",
+            platform: "Aurex Cryptographic Fiscal Engine",
             generatedAt: new Date().toISOString(),
             ok: integrity.ok,
             chainHeadHash: integrity.chainHeadHash,
@@ -554,7 +554,7 @@ export default function OnboardingMoatPage() {
     const anchor = document.createElement("a");
     const day = new Date().toISOString().slice(0, 10);
     anchor.href = url;
-    anchor.download = `kasaos-fiscal-audit-certificate-${day}.json`;
+    anchor.download = `aurex-fiscal-audit-certificate-${day}.json`;
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();

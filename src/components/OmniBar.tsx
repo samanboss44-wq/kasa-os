@@ -389,7 +389,7 @@ export function OmniBar() {
               ]
             : [],
         recurringInterval: effectiveDocType === "RECURRING" ? "MONTHLY" : null,
-        notes: `Issued via KasaOS OmniBar (${query.trim()})`,
+        notes: `Issued via Aurex OmniBar (${query.trim()})`,
       };
 
       const res = await fetch("/api/documents", {

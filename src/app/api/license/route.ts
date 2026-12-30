@@ -105,7 +105,7 @@ export async function POST(request: Request) {
           actor,
           action: "LICENSE_ACTIVATED",
           severity: "INFO",
-          summary: `Activated KasaOS ${verification.tier} license for ${verification.licensedTo}.`,
+          summary: `Activated Aurex ${verification.tier} license for ${verification.licensedTo}.`,
           metaJson: JSON.stringify({
             tier: verification.tier,
             licensedTo: verification.licensedTo,

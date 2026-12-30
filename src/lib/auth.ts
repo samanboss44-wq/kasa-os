@@ -259,7 +259,7 @@ export interface ActiveUser {
 }
 
 /**
- * Resolve the currently authenticated KasaOS user for API routes and Server Components:
+ * Resolve the currently authenticated Aurex user for API routes and Server Components:
  * 1. Validates `kasa_session` cookie if present and active in DB.
  * 2. If `KASA_AUTH_STRICT === "true"`, requires a valid `kasa_session` cookie (returns `null` otherwise).
  * 3. If `KASA_DEMO_MODE !== "false"`, falls back to the seeded demo user matching `kasa_demo_role`

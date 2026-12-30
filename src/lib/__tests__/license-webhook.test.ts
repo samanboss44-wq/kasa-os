@@ -96,7 +96,7 @@ describe("Multi-Rail Checkout, License Webhook Fulfillment & Transactional Email
       expect(proJson.tier).toBe("PRO");
       expect(proJson.email).toBe("founder@studionord.io");
       expect(proJson.orgName).toBe("Studio Nord");
-      expect(proJson.licenseKey).toMatch(/^KASA-PRO-/);
+      expect(proJson.licenseKey).toMatch(/^AUREX-PRO-/);
       expect(proJson.delivery).toEqual({
         attempted: false,
         sent: false,
@@ -138,7 +138,7 @@ describe("Multi-Rail Checkout, License Webhook Fulfillment & Transactional Email
       const agencyJson = await agencyRes.json();
       expect(agencyJson.tier).toBe("AGENCY");
       expect(agencyJson.orgName).toBe("Mercer Partners LLP");
-      expect(agencyJson.licenseKey).toMatch(/^KASA-AGENCY-/);
+      expect(agencyJson.licenseKey).toMatch(/^AUREX-AGENCY-/);
 
       const verifiedAgency = verifyLicenseKey(agencyJson.licenseKey);
       expect(verifiedAgency.valid).toBe(true);
@@ -166,7 +166,7 @@ describe("Multi-Rail Checkout, License Webhook Fulfillment & Transactional Email
       expect(explicitCloudRes.status).toBe(200);
       const explicitCloudJson = await explicitCloudRes.json();
       expect(explicitCloudJson.tier).toBe("PRO");
-      expect(explicitCloudJson.licenseKey).toMatch(/^KASA-PRO-/);
+      expect(explicitCloudJson.licenseKey).toMatch(/^AUREX-PRO-/);
 
       // 2. Product name fallback containing `"Cloud"` without explicit tier metadata
       const namedCloudRes = await postLicenseWebhook(
@@ -190,7 +190,7 @@ describe("Multi-Rail Checkout, License Webhook Fulfillment & Transactional Email
       expect(namedCloudRes.status).toBe(200);
       const namedCloudJson = await namedCloudRes.json();
       expect(namedCloudJson.tier).toBe("PRO");
-      expect(namedCloudJson.licenseKey).toMatch(/^KASA-PRO-/);
+      expect(namedCloudJson.licenseKey).toMatch(/^AUREX-PRO-/);
 
       // 3. Unknown explicit tier strings (e.g. `"ENTERPRISE"` or `"FREE"`) must still return HTTP 400
       const invalidTierRes = await postLicenseWebhook(
@@ -290,7 +290,7 @@ describe("Multi-Rail Checkout, License Webhook Fulfillment & Transactional Email
       expect(okRes.status).toBe(200);
       const okJson = await okRes.json();
       expect(okJson.tier).toBe("AGENCY");
-      expect(okJson.licenseKey).toMatch(/^KASA-AGENCY-/);
+      expect(okJson.licenseKey).toMatch(/^AUREX-AGENCY-/);
 
       const badRes = await postLicenseWebhook(
         new Request("http://localhost:3100/api/webhooks/license", {
@@ -431,7 +431,7 @@ describe("Multi-Rail Checkout, License Webhook Fulfillment & Transactional Email
       ) as { to: string[]; subject: string; text: string };
       expect(resendCallBody.to).toEqual(["crypto@oxabuyer.io"]);
       expect(resendCallBody.subject).toContain("Oxa Studio");
-      const keyMatch = /KASA-PRO-[A-Za-z0-9_-]+-[0-9a-f]{16}/.exec(
+      const keyMatch = /AUREX-PRO-[A-Za-z0-9_-]+-[0-9a-f]{16}/.exec(
         resendCallBody.text
       );
       expect(keyMatch).not.toBeNull();
@@ -836,7 +836,7 @@ describe("Multi-Rail Checkout, License Webhook Fulfillment & Transactional Email
       const webhookJson = await webhookRes.json();
       expect(webhookJson.ok).toBe(true);
       expect(webhookJson.tier).toBe("AGENCY");
-      expect(webhookJson.licenseKey).toMatch(/^KASA-AGENCY-/);
+      expect(webhookJson.licenseKey).toMatch(/^AUREX-AGENCY-/);
       expect(webhookJson.delivery).toEqual({
         attempted: true,
         sent: false,

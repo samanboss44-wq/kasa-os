@@ -5,9 +5,9 @@ import { AppShell } from "@/components/AppShell";
 import { OmniBar } from "@/components/OmniBar";
 
 export const metadata: Metadata = {
-  title: "KasaOS — Modern Commerce & Double-Entry Operating System",
+  title: "Aurex — Modern Commerce & Double-Entry Operating System",
   description:
-    "Open-core international Point of Sale, Natural Transaction OmniBar, Shareable Client Invoice Portal, and Real Double-Entry Ledger Engine.",
+    "Aurex v1.0 by Kasa — Open-core international Point of Sale, Natural Transaction OmniBar, Shareable Client Invoice Portal, and Real Double-Entry Ledger Engine.",
 };
 
 const ZERO_FLICKER_INIT_SCRIPT = `

@@ -65,8 +65,8 @@ const EXTRA_NAV_LABELS: Record<LocaleCode, Record<string, string>> = {
   en: {
     "shell.nav.outflows": "Outflows",
     "shell.nav.onboarding": "Migration & Fiscal Seal",
-    "shell.nav.launch": "Product Launch Page",
-    "shell.nav.launchSub": "Preview public SaaS site",
+    "shell.nav.launch": "Aurex Launch Page",
+    "shell.nav.launchSub": "By Kasa · Public SaaS site",
     "shell.sandbox.badge": "Sandbox",
     "shell.sandbox.roleLabel": "Role:",
     "shell.role.OWNER": "Owner",
@@ -81,8 +81,8 @@ const EXTRA_NAV_LABELS: Record<LocaleCode, Record<string, string>> = {
   fa: {
     "shell.nav.outflows": "هزینه‌ها",
     "shell.nav.onboarding": "مهاجرت و گواهی مالی",
-    "shell.nav.launch": "صفحه معرفی محصول",
-    "shell.nav.launchSub": "پیش‌نمایش وب‌سایت فروش",
+    "shell.nav.launch": "صفحه معرفی آئورکس",
+    "shell.nav.launchSub": "محصول کاسا · وب‌سایت فروش",
     "shell.sandbox.badge": "نسخه آزمایشی",
     "shell.sandbox.roleLabel": "نقش:",
     "shell.role.OWNER": "مدیر",
@@ -97,8 +97,8 @@ const EXTRA_NAV_LABELS: Record<LocaleCode, Record<string, string>> = {
   ar: {
     "shell.nav.outflows": "المصروفات",
     "shell.nav.onboarding": "الترحيل والختم المالي",
-    "shell.nav.launch": "صفحة إطلاق المنتج",
-    "shell.nav.launchSub": "معاينة موقع المبيعات العام",
+    "shell.nav.launch": "صفحة إطلاق أوركس",
+    "shell.nav.launchSub": "من فريق Kasa · موقع المبيعات",
     "shell.sandbox.badge": "بيئة تجريبية",
     "shell.sandbox.roleLabel": "الدور:",
     "shell.role.OWNER": "المالك",
@@ -113,8 +113,8 @@ const EXTRA_NAV_LABELS: Record<LocaleCode, Record<string, string>> = {
   es: {
     "shell.nav.outflows": "Gastos",
     "shell.nav.onboarding": "Migración y Sello Fiscal",
-    "shell.nav.launch": "Página de Lanzamiento",
-    "shell.nav.launchSub": "Vista previa web SaaS",
+    "shell.nav.launch": "Página de Aurex",
+    "shell.nav.launchSub": "Por Kasa · Vista web SaaS",
     "shell.sandbox.badge": "Sandbox",
     "shell.sandbox.roleLabel": "Rol:",
     "shell.role.OWNER": "Propietario",
@@ -152,9 +152,9 @@ function isRouteActive(pathname: string, href: string): boolean {
 }
 
 function getInitials(name?: string | null): string {
-  if (!name) return "KO";
+  if (!name) return "AU";
   const parts = name.trim().split(/\s+/).slice(0, 2);
-  return parts.map((p) => p[0]?.toUpperCase() ?? "").join("") || "KO";
+  return parts.map((p) => p[0]?.toUpperCase() ?? "").join("") || "AU";
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -360,7 +360,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-kasa-border px-4">
         <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
           <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-950 dark:bg-zinc-900 border border-zinc-800 text-white shadow-sm">
-            <span className="text-xs font-bold tracking-tight">K</span>
+            <span className="text-xs font-bold tracking-tight">A</span>
             <span className="absolute -top-0.5 -end-0.5 flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-kasa-accent opacity-75" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-kasa-accent ring-2 ring-kasa-surface" />
@@ -369,7 +369,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="min-w-0 text-start">
             <div className="flex items-center gap-1.5">
               <span className="text-sm font-semibold tracking-tight text-kasa-fg">
-                KasaOS
+                {locale === "fa" ? "آئورکس" : locale === "ar" ? "أوركس" : "Aurex"}
               </span>
               <span
                 className={cn(
@@ -526,6 +526,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </Link>
         )}
+
+        <div className="flex items-center justify-between px-1 pt-0.5 text-[10px] text-kasa-subtle">
+          <span>Aurex v1.0</span>
+          <a
+            href="https://kasaos.space"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium transition hover:text-kasa-accent"
+          >
+            {locale === "fa"
+              ? "محصول کاسا"
+              : locale === "ar"
+              ? "من تطوير Kasa"
+              : locale === "es"
+              ? "por Kasa"
+              : "by Kasa"}
+          </a>
+        </div>
       </div>
     </>
   );

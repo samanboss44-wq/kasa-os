@@ -158,7 +158,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     ctaSelfHost: "1-Click Self-Host (docker compose up)",
     ctaOnboarding: "Migration & Fiscal Seal Studio",
     omniHeader: "Interactive Ctrl+K OmniBar Playground",
-    omniSub: "Type a natural transaction or click a recipe below — parsed live by KasaOS's zero-latency grammar engine:",
+    omniSub: "Type a natural transaction or click a recipe below — parsed live by Aurex's zero-latency grammar engine:",
     omniTryLabel: "Try instant recipes:",
     omniIntentLabel: "Intent",
     omniParsedTitle: "Live AST Transaction Parse",
@@ -173,22 +173,22 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     roiBadge: "Stop Paying the Compounding SaaS Tax",
     roiTitle: "Interactive 3-Year ROI & SaaS Tax Calculator",
     roiSubtitle:
-      "Compare Square Plus + QuickBooks Online ($95–$165+/mo = $3,420–$5,940+ over 3 years) against KasaOS Pro Self-Hosted ($199 once) or KasaOS Cloud ($24/mo flat).",
+      "Compare Square Plus + QuickBooks Online ($95–$165+/mo = $3,420–$5,940+ over 3 years) against Aurex Pro Self-Hosted ($199 once) or Aurex Cloud ($24/mo flat).",
     roiRegistersLabel: "Registers & Staff Terminals",
     roiInvoicesLabel: "Monthly Invoices & POS Orders",
-    roiCompareSelfHost: "KasaOS Pro Self-Hosted ($199 once)",
-    roiCompareCloud: "KasaOS Cloud ($24/mo flat)",
+    roiCompareSelfHost: "Aurex Pro Self-Hosted ($199 once)",
+    roiCompareCloud: "Aurex Cloud ($24/mo flat)",
     roiLegacyLabel: "Square Plus + QuickBooks Stack",
     roiLegacyDesc: "Per-register POS fees + accounting seat tiers + volume add-ons",
-    roiKasaSelfLabel: "KasaOS Pro Self-Hosted",
-    roiKasaCloudLabel: "KasaOS Cloud Managed",
+    roiKasaSelfLabel: "Aurex Pro Self-Hosted",
+    roiKasaCloudLabel: "Aurex Cloud Managed",
     roiSavingsLabel: "Your 3-Year Net Savings",
     roiSavingsSub: "Zero per-seat penalties · Unlimited registers · 100% data ownership",
     roiPerMonth: "/mo",
     roiThreeYearTotal: "3-year total",
     roiOneTime: "one-time lifetime license",
     moatsBadge: "Architectural Moats",
-    moatsTitle: "Why Serious Businesses Choose KasaOS Over Legacy ERPs & Weekend AI Prototypes",
+    moatsTitle: "Why Serious Businesses Choose Aurex Over Legacy ERPs & Weekend AI Prototypes",
     moatsSubtitle:
       "Built on integer minor-unit arithmetic, double-entry accounting invariants, and tamper-evident SHA-256 hash chains.",
     moat1Tag: "MOAT 01 · ACCOUNTING INVARIANT",
@@ -245,13 +245,13 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     tierAgencyDesc: "Deploy unlimited client workspaces under your own studio or ERP consultancy brand.",
     tierAgencyFeatures: [
       "Unlimited Client Workspaces & Terminals",
-      "Full White-Label Portal (Zero KasaOS Badge)",
-      "Offline HMAC-SHA256 KASA-AGENCY Key Issuance",
+      "Full White-Label Portal (Zero Aurex Badge)",
+      "Offline HMAC-SHA256 AUREX-AGENCY Key Issuance",
       "Signed Fiscal Audit Exports for All Clients",
       "Priority Commercial Engineering Channel",
     ],
     tierAgencyCta: "Buy Agency License ($599)",
-    tier3Name: "KasaOS Cloud",
+    tier3Name: "Aurex Cloud",
     tier3Price: "$24",
     tier3Period: "/ month · flat workspace rate",
     tier3Desc: "Zero-ops managed infrastructure with global edge speed, encrypted backups, and custom domain SSL.",
@@ -269,7 +269,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
       "Connect NEXT_PUBLIC_CHECKOUT_PRO_URL / AGENCY_URL / CLOUD_URL to redirect directly to Polar.sh or Paddle. Upon payment, /api/webhooks/license issues a signed offline HMAC-SHA256 key immediately:",
     checkoutStep1: "1. Merchant completes checkout on Polar.sh or Paddle",
     checkoutStep2: "2. Signed webhook POST /api/webhooks/license generates cryptographic key",
-    checkoutStep3: "3. Paste KASA-PRO-... in Settings → Powered-by badge disappears immediately",
+    checkoutStep3: "3. Paste AUREX-PRO-... in Settings → Powered-by badge disappears immediately",
     checkoutTestBtn: "Jump to /settings & Test Activating a Pro Key Live",
     checkoutCloseBtn: "Close Preview",
     deployBadge: "Zero-Touch Provisioning",
@@ -278,7 +278,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     copiedToast: "Deployment command copied to clipboard",
     copyCmd: "Copy",
     copiedCmd: "Copied",
-    footerTagline: "KasaOS — Open-Core International POS, Invoicing & Cryptographic Double-Entry Platform.",
+    footerTagline: "Aurex v1.0 by Kasa — Open-Core International POS, Invoicing & Cryptographic Double-Entry Platform.",
   },
   fa: {
     navFeatures: "۴ مزیت رقابتی",
@@ -296,7 +296,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     ctaSelfHost: "نصب خودمیزبان (docker compose up)",
     ctaOnboarding: "استودیو مهاجرت و گواهی مالی",
     omniHeader: "آزمایش زنده نوار فرمان هوشمند Ctrl+K",
-    omniSub: "یک دستور فروش طبیعی تایپ کنید یا روی نمونه‌ها کلیک کنید تا موتور تحلیلگر کاسا در لحظه سند حسابداری آن را بسازد:",
+    omniSub: "یک دستور فروش طبیعی تایپ کنید یا روی نمونه‌ها کلیک کنید تا موتور تحلیلگر آئورکس در لحظه سند حسابداری آن را بسازد:",
     omniTryLabel: "نمونه دستورات آماده:",
     omniIntentLabel: "نوع فرمان",
     omniParsedTitle: "خروجی ساختاریافته تراکنش زنده",
@@ -311,22 +311,22 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     roiBadge: "پایان مالیات ماهانه اشتراک‌های SaaS",
     roiTitle: "محاسبه‌گر تعاملی بازگشت سرمایه ۳ ساله",
     roiSubtitle:
-      "هزینه اشتراک Square Plus + QuickBooks ($95 تا $165+ در ماه = $3,420 تا $5,940 در ۳ سال) را با لایسنس دائمی KasaOS Pro ($199 یک‌بار پرداخت) یا ابر کاسا ($24 ماهانه) مقایسه کنید.",
+      "هزینه اشتراک Square Plus + QuickBooks ($95 تا $165+ در ماه = $3,420 تا $5,940 در ۳ سال) را با لایسنس دائمی Aurex Pro ($199 یک‌بار پرداخت) یا ابر آئورکس ($24 ماهانه) مقایسه کنید.",
     roiRegistersLabel: "تعداد صندوق‌ها و کاربران فروش",
     roiInvoicesLabel: "تعداد فاکتور و سفارش ماهانه",
     roiCompareSelfHost: "لایسنس دائمی خودمیزبان ($199 یک‌بار)",
     roiCompareCloud: "نسخه ابری مدیریت‌شده ($24 در ماه)",
     roiLegacyLabel: "اشتراک Square Plus + QuickBooks",
     roiLegacyDesc: "هزینه ماهانه به ازای هر صندوق + محدودیت کاربر و سقف فاکتور",
-    roiKasaSelfLabel: "نسخه خودمیزبان KasaOS Pro",
-    roiKasaCloudLabel: "نسخه ابری KasaOS Cloud",
+    roiKasaSelfLabel: "نسخه خودمیزبان Aurex Pro",
+    roiKasaCloudLabel: "نسخه ابری Aurex Cloud",
     roiSavingsLabel: "صرفه‌جویی خالص ۳ ساله شما",
     roiSavingsSub: "بدون هزینه به ازای هر صندوقدار · تعداد صندوق نامحدود · مالکیت ۱۰۰٪ داده‌ها",
     roiPerMonth: "/ماه",
     roiThreeYearTotal: "مجموع ۳ ساله",
     roiOneTime: "پرداخت یک‌باره مادام‌العمر",
     moatsBadge: "مزیت‌های معماری عمیق",
-    moatsTitle: "چرا کسب‌وکارهای حرفه‌ای KasaOS را به ERPهای قدیمی و نمونه‌های اولیه هوش مصنوعی ترجیح می‌دهند؟",
+    moatsTitle: "چرا کسب‌وکارهای حرفه‌ای آئورکس (Aurex) را به ERPهای قدیمی و نمونه‌های اولیه هوش مصنوعی ترجیح می‌دهند؟",
     moatsSubtitle:
       "مبتنی بر محاسبات عدد صحیح بدون خطای اعشار، تراز اجباری حسابداری دوطرفه و زنجیره هش ضدتحریف SHA-256.",
     moat1Tag: "مزیت ۰۱ · تضمین تراز حسابداری",
@@ -383,13 +383,13 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     tierAgencyDesc: "استقرار نامحدود برای مشتریان و فروشگاه‌های مختلف با برند اختصاصی شرکت شما.",
     tierAgencyFeatures: [
       "ایجاد نامحدود محیط کاری برای مشتریان",
-      "حذف کامل نشان KasaOS از درگاه فاکتور",
-      "کلید رمزنگاری آفلاین KASA-AGENCY",
+      "حذف کامل نشان Aurex از درگاه فاکتور",
+      "کلید رمزنگاری آفلاین AUREX-AGENCY",
       "گواهی حسابرسی SHA-256 برای تمام مجموعه‌ها",
       "پشتیبانی فنی اختصاصی استودیوها و شرکت‌ها",
     ],
     tierAgencyCta: "خرید لایسنس Agency ($599)",
-    tier3Name: "نسخه ابری KasaOS Cloud",
+    tier3Name: "نسخه ابری Aurex Cloud",
     tier3Price: "$24",
     tier3Period: "/ ماهانه · نرخ ثابت کل مجموعه",
     tier3Desc: "میزبانی ابری بدون دغدغه فنی با پشتیبان‌گیری خودکار رمزنگاری‌شده و دامنه اختصاصی.",
@@ -404,7 +404,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     checkoutModalBadge: "تحویل آنی لایسنس با Polar.sh / Paddle",
     checkoutModalTitle: "پیش‌نمایش درگاه خرید و وب‌هوک صدور آنی لایسنس",
     checkoutModalSub:
-      "با تنظیم متغیرهای NEXT_PUBLIC_CHECKOUT_PRO_URL کاربران مستقیماً به درگاه پرداخت منتقل می‌شوند و بلافاصله پس از خرید، کلید رمزنگاری KASA-PRO صادر می‌گردد:",
+      "با تنظیم متغیرهای NEXT_PUBLIC_CHECKOUT_PRO_URL کاربران مستقیماً به درگاه پرداخت منتقل می‌شوند و بلافاصله پس از خرید، کلید رمزنگاری AUREX-PRO صادر می‌گردد:",
     checkoutStep1: "۱. تکمیل پرداخت توسط خریدار در Polar.sh یا Paddle",
     checkoutStep2: "۲. فراخوانی وب‌هوک /api/webhooks/license و تولید کلید امضاشده HMAC-SHA256",
     checkoutStep3: "۳. ثبت کلید در بخش تنظیمات و فعال‌سازی آنی White-Label",
@@ -416,7 +416,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     copiedToast: "دستور نصب در کلیپ‌بورد کپی شد",
     copyCmd: "کپی دستور",
     copiedCmd: "کپی شد",
-    footerTagline: "KasaOS — سیستم‌عامل متن‌باز صندوق فروش، صدور فاکتور و حسابداری دوطرفه بین‌المللی.",
+    footerTagline: "آئورکس (Aurex v1.0) محصول تیم کاسا — سیستم‌عامل متن‌باز صندوق فروش، صدور فاکتور و حسابداری دوطرفه بین‌المللی.",
   },
   ar: {
     navFeatures: "المزايا الأربع",
@@ -449,22 +449,22 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     roiBadge: "توقف عن دفع ضريبة اشتراكات SaaS المتراكمة",
     roiTitle: "حاسبة العائد والتوفير لـ 3 سنوات",
     roiSubtitle:
-      "قارن تكلفة Square Plus + QuickBooks ($95–$165+/شهرياً = $3,420–$5,940+ خلال 3 سنوات) مع ترخيص KasaOS Pro الدائم ($199 مرة واحدة) أو السحابة ($24/شهرياً).",
+      "قارن تكلفة Square Plus + QuickBooks ($95–$165+/شهرياً = $3,420–$5,940+ خلال 3 سنوات) مع ترخيص Aurex Pro الدائم ($199 مرة واحدة) أو السحابة ($24/شهرياً).",
     roiRegistersLabel: "عدد أجهزة الكاشير والموظفين",
     roiInvoicesLabel: "الفواتير والطلبات الشهرية",
-    roiCompareSelfHost: "KasaOS Pro استضافة ذاتية ($199 مرة واحدة)",
-    roiCompareCloud: "سحابة KasaOS ($24/شهرياً)",
+    roiCompareSelfHost: "Aurex Pro استضافة ذاتية ($199 مرة واحدة)",
+    roiCompareCloud: "سحابة Aurex ($24/شهرياً)",
     roiLegacyLabel: "حزمة Square Plus + QuickBooks",
     roiLegacyDesc: "رسوم شهرية لكل جهاز كاشير + شرائح المستخدمين والفواتير",
-    roiKasaSelfLabel: "KasaOS Pro استضافة ذاتية",
-    roiKasaCloudLabel: "سحابة KasaOS المدارة",
+    roiKasaSelfLabel: "Aurex Pro استضافة ذاتية",
+    roiKasaCloudLabel: "سحابة Aurex المدارة",
     roiSavingsLabel: "صافي توفيرك خلال 3 سنوات",
     roiSavingsSub: "صفر رسوم لكل موظف · أجهزة كاشير غير محدودة · ملكية كاملة للبيانات",
     roiPerMonth: "/شهر",
     roiThreeYearTotal: "إجمالي 3 سنوات",
     roiOneTime: "ترخيص مدى الحياة لمرة واحدة",
     moatsBadge: "حصون هندسية فريدة",
-    moatsTitle: "لماذا تختار الشركات الجادة KasaOS بدلاً من الأنظمة القديمة؟",
+    moatsTitle: "لماذا تختار الشركات الجادة أوركس (Aurex) بدلاً من الأنظمة القديمة؟",
     moatsSubtitle:
       "مبني على حسابات الوحدات الصغرى الصحيحة، وتوازن القيد المزدوج، وسلاسل التجزئة SHA-256 المقاومة للتلاعب.",
     moat1Tag: "الميزة 01 · توازن محاسبي صارم",
@@ -522,12 +522,12 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     tierAgencyFeatures: [
       "مساحات عمل وأجهزة كاشير غير محدودة",
       "بوابة عملاء بعلامة بيضاء كاملة",
-      "مفتاح ترخيص مشفر KASA-AGENCY دون اتصال",
+      "مفتاح ترخيص مشفر AUREX-AGENCY دون اتصال",
       "شهادات تدقيق مالي موقعة لجميع العملاء",
       "دعم هندسي تجاري ذو أولوية",
     ],
     tierAgencyCta: "شراء ترخيص Agency ($599)",
-    tier3Name: "سحابة KasaOS Cloud",
+    tier3Name: "سحابة Aurex Cloud",
     tier3Price: "$24",
     tier3Period: "/ شهرياً · سعر ثابت للمنشأة",
     tier3Desc: "استضافة مدارة بالكامل مع نسخ احتياطي مشفر ونطاق مخصص.",
@@ -542,7 +542,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     checkoutModalBadge: "تسليم فوري للترخيص عبر Polar.sh / Paddle",
     checkoutModalTitle: "معاينة الدفع الفوري وويب هوك إصدار الترخيص",
     checkoutModalSub:
-      "عند ضبط NEXT_PUBLIC_CHECKOUT_PRO_URL يتم توجيه المشتري مباشرة لبوابة الدفع، وفور السداد يُصدر /api/webhooks/license مفتاح KASA-PRO المشفر:",
+      "عند ضبط NEXT_PUBLIC_CHECKOUT_PRO_URL يتم توجيه المشتري مباشرة لبوابة الدفع، وفور السداد يُصدر /api/webhooks/license مفتاح AUREX-PRO المشفر:",
     checkoutStep1: "1. إتمام الدفع عبر Polar.sh أو Paddle",
     checkoutStep2: "2. استدعاء /api/webhooks/license وتوليد مفتاح HMAC-SHA256",
     checkoutStep3: "3. لصق المفتاح في الإعدادات لتفعيل العلامة البيضاء فوراً",
@@ -554,7 +554,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     copiedToast: "تم نسخ أمر النشر إلى الحافظة",
     copyCmd: "نسخ",
     copiedCmd: "تم النسخ",
-    footerTagline: "KasaOS — منصة مفتوحة النواة لنقاط البيع والفوترة والمحاسبة المزدوجة.",
+    footerTagline: "أوركس (Aurex v1.0) من تطوير Kasa — منصة مفتوحة النواة لنقاط البيع والفوترة والمحاسبة المزدوجة.",
   },
   es: {
     navFeatures: "4 Ventajas",
@@ -572,7 +572,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     ctaSelfHost: "Auto-Alojar (docker compose up)",
     ctaOnboarding: "Estudio de Migración y Sello Fiscal",
     omniHeader: "Playground Interactivo OmniBar Ctrl+K",
-    omniSub: "Escribe una venta natural o pulsa una receta — analizada en vivo por el motor gramatical de KasaOS:",
+    omniSub: "Escribe una venta natural o pulsa una receta — analizada en vivo por el motor gramatical de Aurex:",
     omniTryLabel: "Recetas instantáneas:",
     omniIntentLabel: "Intención",
     omniParsedTitle: "Análisis AST en Tiempo Real",
@@ -587,22 +587,22 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     roiBadge: "Elimina el Impuesto Recurrente del SaaS",
     roiTitle: "Calculadora Interactiva de ROI a 3 Años",
     roiSubtitle:
-      "Compara Square Plus + QuickBooks ($95–$165+/mes = $3,420–$5,940+ en 3 años) frente a KasaOS Pro Auto-Alojado ($199 pago único) o KasaOS Cloud ($24/mes tarifa plana).",
+      "Compara Square Plus + QuickBooks ($95–$165+/mes = $3,420–$5,940+ en 3 años) frente a Aurex Pro Auto-Alojado ($199 pago único) o Aurex Cloud ($24/mes tarifa plana).",
     roiRegistersLabel: "Cajas TPV y Puestos de Personal",
     roiInvoicesLabel: "Facturas y Pedidos Mensuales",
-    roiCompareSelfHost: "KasaOS Pro Auto-Alojado ($199 único)",
-    roiCompareCloud: "KasaOS Cloud ($24/mes plano)",
+    roiCompareSelfHost: "Aurex Pro Auto-Alojado ($199 único)",
+    roiCompareCloud: "Aurex Cloud ($24/mes plano)",
     roiLegacyLabel: "Square Plus + QuickBooks Online",
     roiLegacyDesc: "Cuotas por TPV + niveles por usuario contable + recargos de volumen",
-    roiKasaSelfLabel: "KasaOS Pro Auto-Alojado",
-    roiKasaCloudLabel: "KasaOS Cloud Gestionado",
+    roiKasaSelfLabel: "Aurex Pro Auto-Alojado",
+    roiKasaCloudLabel: "Aurex Cloud Gestionado",
     roiSavingsLabel: "Tu Ahorro Neto en 3 Años",
     roiSavingsSub: "Cero cargos por cajero · Cajas ilimitadas · 100% propiedad de tus datos",
     roiPerMonth: "/mes",
     roiThreeYearTotal: "total 3 años",
     roiOneTime: "licencia vitalicia de pago único",
     moatsBadge: "Ventajas Arquitectónicas",
-    moatsTitle: "Por Qué Empresas Serias Eligen KasaOS Sobre ERPs Antiguos y Prototipos Frágiles",
+    moatsTitle: "Por Qué Empresas Serias Eligen Aurex Sobre ERPs Antiguos y Prototipos Frágiles",
     moatsSubtitle:
       "Construido sobre aritmética entera en unidades menores, invariantes de partida doble y cadenas hash SHA-256 inmutables.",
     moat1Tag: "VENTAJA 01 · INVARIANTE CONTABLE",
@@ -659,13 +659,13 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     tierAgencyDesc: "Despliega espacios ilimitados para clientes bajo la marca de tu agencia o consultora.",
     tierAgencyFeatures: [
       "Espacios de Clientes y Cajas Ilimitados",
-      "Portal 100% Marca Blanca (Sin Insignia KasaOS)",
-      "Clave Criptográfica Offline KASA-AGENCY",
+      "Portal 100% Marca Blanca (Sin Insignia Aurex)",
+      "Clave Criptográfica Offline AUREX-AGENCY",
       "Certificados Fiscales SHA-256 para Clientes",
       "Soporte Comercial Prioritario para Agencias",
     ],
     tierAgencyCta: "Comprar Licencia Agency ($599)",
-    tier3Name: "KasaOS Cloud",
+    tier3Name: "Aurex Cloud",
     tier3Price: "$24",
     tier3Period: "/ mes · tarifa plana por empresa",
     tier3Desc: "Infraestructura gestionada cero-ops con copias cifradas automáticas y dominio personalizado.",
@@ -683,7 +683,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
       "Configura NEXT_PUBLIC_CHECKOUT_PRO_URL para redirigir a Polar.sh o Paddle. Tras el pago, /api/webhooks/license entrega una clave HMAC-SHA256 al instante:",
     checkoutStep1: "1. El cliente completa el pago en Polar.sh o Paddle",
     checkoutStep2: "2. El webhook POST /api/webhooks/license firma la clave criptográfica",
-    checkoutStep3: "3. Pega KASA-PRO-... en Ajustes para activar marca blanca al instante",
+    checkoutStep3: "3. Pega AUREX-PRO-... en Ajustes para activar marca blanca al instante",
     checkoutTestBtn: "Ir a /settings y Probar la Activación Pro en Vivo",
     checkoutCloseBtn: "Cerrar",
     deployBadge: "Despliegue Zero-Touch",
@@ -692,7 +692,7 @@ const LAUNCH_COPY: Record<LocaleCode, LaunchCopy> = {
     copiedToast: "Comando copiado al portapapeles",
     copyCmd: "Copiar",
     copiedCmd: "Copiado",
-    footerTagline: "KasaOS — Plataforma Open-Core Internacional de TPV, Facturación y Contabilidad de Partida Doble.",
+    footerTagline: "Aurex v1.0 por Kasa — Plataforma Open-Core Internacional de TPV, Facturación y Contabilidad de Partida Doble.",
   },
 };
 
@@ -874,14 +874,14 @@ export default function LaunchPage() {
     router.push("/pos");
   };
 
-  const atelierLabel =
+  const kasaTeamLabel =
     locale === "fa"
-      ? "آتلیه سامان — پورتفولیو طراح و سازنده"
+      ? "محصول تیم کاسا — KasaOS.space"
       : locale === "ar"
-      ? "أتيليه سامان — معرض المعماري والمصمم"
+      ? "من تطوير فريق Kasa — KasaOS.space"
       : locale === "es"
-      ? "Saman Atelier — Portafolio del Creador"
-      : "Saman Atelier — Creator Portfolio";
+      ? "Desarrollado por Kasa — KasaOS.space"
+      : "By Kasa Team — KasaOS.space";
 
   return (
     <div className="min-h-screen bg-kasa-canvas text-kasa-fg selection:bg-kasa-accent/20 selection:text-kasa-accent">
@@ -897,7 +897,7 @@ export default function LaunchPage() {
           <div className="flex items-center gap-6">
             <Link href="/launch" className="flex items-center gap-2.5">
               <div className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-white shadow-sm">
-                <span className="text-xs font-bold tracking-tight">K</span>
+                <span className="text-xs font-bold tracking-tight">A</span>
                 <span className="absolute -top-0.5 -end-0.5 flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-kasa-accent opacity-75" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-kasa-accent ring-2 ring-kasa-surface" />
@@ -906,7 +906,7 @@ export default function LaunchPage() {
               <div className="text-start">
                 <div className="flex items-center gap-1.5">
                   <span className="text-sm font-bold tracking-tight text-kasa-fg">
-                    KasaOS
+                    Aurex
                   </span>
                   <span className="rounded-full border border-kasa-accent/30 bg-kasa-accent-soft px-2 py-0.5 text-[10px] font-semibold text-kasa-accent">
                     Open-Core 1.0
@@ -942,7 +942,7 @@ export default function LaunchPage() {
                 className="inline-flex items-center gap-1.5 rounded-full border border-kasa-border bg-kasa-panel/80 px-2.5 py-1 text-[11px] font-semibold text-kasa-fg transition hover:border-kasa-accent/45 hover:text-kasa-accent"
               >
                 <Sparkles className="h-3 w-3 text-kasa-accent" />
-                <span>{atelierLabel}</span>
+                <span>{kasaTeamLabel}</span>
                 <ExternalLink className="h-2.5 w-2.5 opacity-70" />
               </a>
             </nav>
@@ -1390,7 +1390,7 @@ export default function LaunchPage() {
                   </div>
                 </div>
 
-                {/* KasaOS Bar */}
+                {/* Aurex Bar */}
                 <div className="rounded-xl border border-kasa-accent/40 bg-kasa-accent-soft/40 p-4">
                   <div className="flex items-baseline justify-between gap-2">
                     <div>
@@ -1731,7 +1731,7 @@ export default function LaunchPage() {
               </div>
             </div>
 
-            {/* Tier 4: KasaOS Cloud ($24 / month) */}
+            {/* Tier 4: Aurex Cloud ($24 / month) */}
             <div className="kasa-card flex flex-col justify-between p-6 text-start">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -1861,7 +1861,7 @@ export default function LaunchPage() {
               className="inline-flex items-center gap-1.5 rounded-full border border-kasa-accent/30 bg-kasa-accent-soft px-3 py-1 text-[11px] font-semibold text-kasa-accent transition hover:border-kasa-accent"
             >
               <Sparkles className="h-3 w-3" />
-              <span>{atelierLabel}</span>
+              <span>{kasaTeamLabel}</span>
               <ExternalLink className="h-3 w-3 opacity-80" />
             </a>
           </div>

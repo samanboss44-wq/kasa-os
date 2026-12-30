@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -240,7 +241,7 @@ describe("KasaOS v1.0 Core Engine — Outflows, Draws, License, Auth & Demo Guar
       orgName: "Studio",
       secret: "unit-test-secret-99",
     });
-    expect(proKey.startsWith("KASA-PRO-")).toBe(true);
+    expect(proKey.startsWith("AUREX-PRO-")).toBe(true);
 
     // Deterministic output for identical claims
     const proKeyRepeat = issueLicenseKey({
@@ -267,11 +268,44 @@ describe("KasaOS v1.0 Core Engine — Outflows, Draws, License, Auth & Demo Guar
     // Reject wrong secret
     expect(verifyLicenseKey(proKey, "wrong-secret").valid).toBe(false);
 
-    // Reject tier-escalation tampering (swapping KASA-PRO- to KASA-AGENCY-)
-    const escalated = proKey.replace(/^KASA-PRO-/, "KASA-AGENCY-");
+    // Reject tier-escalation tampering (swapping AUREX-PRO- to AUREX-AGENCY-)
+    const escalated = proKey.replace(/^AUREX-PRO-/, "AUREX-AGENCY-");
     expect(verifyLicenseKey(escalated, "unit-test-secret-99").valid).toBe(false);
 
-    // Verify built-in demo inspection keys (minted with DEFAULT_LICENSE_SECRET) and COMMUNITY capabilities
+    // Backward compatibility: legacy KASA-PRO-* keys remain verifiable
+    const legacyPayloadB64 = Buffer.from(
+      JSON.stringify({
+        v: 1,
+        tier: "PRO",
+        email: "legacy@example.com",
+        org: "Legacy Studio",
+      }),
+      "utf8"
+    ).toString("base64url");
+    const legacySig16 = createHmac("sha256", "unit-test-secret-99")
+      .update(`KASA-PRO-${legacyPayloadB64}`, "utf8")
+      .digest("hex")
+      .slice(0, 16)
+      .toLowerCase();
+    const legacyKasaKey = `KASA-PRO-${legacyPayloadB64}-${legacySig16}`;
+    const legacyVerified = verifyLicenseKey(
+      legacyKasaKey,
+      "unit-test-secret-99"
+    );
+    expect(legacyVerified.valid).toBe(true);
+    expect(legacyVerified.tier).toBe("PRO");
+    expect(legacyVerified.email).toBe("legacy@example.com");
+    expect(legacyVerified.orgName).toBe("Legacy Studio");
+    expect(
+      verifyLicenseKey(
+        legacyKasaKey.replace(/^KASA-PRO-/, "KASA-AGENCY-"),
+        "unit-test-secret-99"
+      ).valid
+    ).toBe(false);
+
+    // Verify built-in demo inspection keys (AUREX-PRO-* / AUREX-AGENCY-*, minted with DEFAULT_LICENSE_SECRET)
+    expect(DEMO_INSPECTION_PRO_KEY.startsWith("AUREX-PRO-")).toBe(true);
+    expect(DEMO_INSPECTION_AGENCY_KEY.startsWith("AUREX-AGENCY-")).toBe(true);
     expect(
       verifyLicenseKey(DEMO_INSPECTION_PRO_KEY, DEFAULT_LICENSE_SECRET).valid
     ).toBe(true);

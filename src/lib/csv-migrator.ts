@@ -721,7 +721,7 @@ export function parseContactsCsv(
 }
 
 /**
- * Commit parsed CSV rows transactionally into a KasaOS workspace (`ITEMS` or `CONTACTS`)
+ * Commit parsed CSV rows transactionally into an Aurex workspace (`ITEMS` or `CONTACTS`)
  * and record a verifiable `AuditEvent`.
  */
 export async function commitCsvMigration(

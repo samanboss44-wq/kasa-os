@@ -149,7 +149,7 @@ export async function POST(request: Request) {
           where: { slug: TX_REGISTRY_WORKSPACE_SLUG },
           update: {},
           create: {
-            name: "KasaOS On-Chain License Registry",
+            name: "Aurex On-Chain License Registry",
             slug: TX_REGISTRY_WORKSPACE_SLUG,
             defaultCurrency: "USD",
             licenseTier: "COMMUNITY",
@@ -178,7 +178,7 @@ export async function POST(request: Request) {
             actor: email,
             action: replayAction,
             severity: "INFO",
-            summary: `Issued KasaOS ${issuedTier} license via ${verification.network} ${verification.tokenSymbol} (${verification.amountFormatted} ${verification.tokenSymbol})`,
+            summary: `Issued Aurex ${issuedTier} license via ${verification.network} ${verification.tokenSymbol} (${verification.amountFormatted} ${verification.tokenSymbol})`,
             metaJson: JSON.stringify({
               marker: replayMarker,
               network: verification.network,

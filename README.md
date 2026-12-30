@@ -1,15 +1,15 @@
-# KasaOS v1.0 ⚡
+# Aurex v1.0 ⚡
 
 **Fast as a register. True as a double-entry general ledger.**
 
-*Open-Core Point of Sale, Shareable Client Invoice Portals & Real-Time Double-Entry Accounting in a Single Container.*
+*Open-Core Point of Sale, Shareable Client Invoice Portals & Real-Time Double-Entry Accounting in a Single Container — Engineered by [Kasa (`kasaos.space`)](https://kasaos.space).*
 
 <p align="center">
   <a href="https://app.kasaos.space/launch"><strong>🚀 Live Interactive Sandbox (app.kasaos.space/launch)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://app.kasaos.space/p/kasa-pub-inv-1003"><strong>🧾 Sample Client Portal</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://kasaos.space"><strong>✨ Designed &amp; Engineered by Saman Atelier (kasaos.space)</strong></a>
+  <a href="https://kasaos.space"><strong>✨ Engineered by Kasa (kasaos.space)</strong></a>
 </p>
 
 [![License: MIT Core](https://img.shields.io/badge/License-MIT_Open--Core-10b981.svg)](./LICENSE)
@@ -22,7 +22,7 @@
 [![Docker 3100](https://img.shields.io/badge/Docker-Port_3100-2496ed?logo=docker&logoColor=white)](#30-second-quickstart)
 
 <p align="center">
-  <img src="./docs/assets/kasaos-demo.gif" alt="KasaOS Live Demo — Ctrl+K OmniBar, Dual-Lens Double-Entry Ledger, Shareable Client Portal & Persian RTL" width="100%" />
+  <img src="./docs/assets/kasaos-demo.gif" alt="Aurex Live Demo — Ctrl+K OmniBar, Dual-Lens Double-Entry Ledger, Shareable Client Portal & Persian RTL" width="100%" />
 </p>
 
 | **`Ctrl+K` OmniBar & Flow Register (`/pos`)** | **Dual-Lens Outflows (`Dr === Cr` Accountant View)** |
@@ -33,14 +33,14 @@
 
 ---
 
-## Why KasaOS? Solving SMB Financial Split-Brain
+## Why Aurex? Solving SMB Financial Split-Brain
 
 Small shops, cafés, creative studios, repair labs, and bilingual trading businesses are stuck in **financial split-brain**:
 
 - **The `$180/mo` SaaS Stitch-Up:** You pay `$49–$60/mo` for a fast counter register (like Square Plus), `$38–$140/mo` for accounting (like QuickBooks Online), and `$20/mo` for a brittle sync connector—only to watch partial refunds, proportional order discounts, COGS, and VAT drift out of balance at month-end.
 - **The Clunky ERP Alternative:** Legacy ERPs keep bookkeepers happy, but require 14 form clicks just to sell an espresso, break on right-to-left (`RTL`) scripts, and cost thousands in consultant setup.
 
-**KasaOS v1.0** eliminates the sync boundary completely. Every counter sale, `Ctrl+K` shorthand invoice, online client payment, stock purchase, operating expense, and partner equity draw writes directly to an **atomic, SHA-256-sealed double-entry general ledger**—while presenting founders with plain-English **Safe-to-Spend Cash** and accountants with instant **GAAP/IFRS financial statements**.
+**Aurex v1.0** (by **Kasa**) eliminates the sync boundary completely. Every counter sale, `Ctrl+K` shorthand invoice, online client payment, stock purchase, operating expense, and partner equity draw writes directly to an **atomic, SHA-256-sealed double-entry general ledger**—while presenting founders with plain-English **Safe-to-Spend Cash** and accountants with instant **GAAP/IFRS financial statements**.
 
 ---
 
@@ -64,7 +64,7 @@ Small shops, cafés, creative studios, repair labs, and bilingual trading busine
 
 ### Option A: Docker Compose (Recommended — Zero Dependencies)
 
-Spins up KasaOS on **port `3100`** with persistent SQLite storage (`/app/data/kasa.db`), automatic schema migration, and a realistic starter workspace on first boot:
+Spins up Aurex on **port `3100`** with persistent SQLite storage (`/app/data/kasa.db`), automatic schema migration, and a realistic starter workspace on first boot:
 
 ```bash
 git clone https://github.com/samanboss44-wq/kasa-os.git
@@ -175,11 +175,11 @@ Every financial event enforces $\sum \text{Dr} \equiv \sum \text{Cr} > 0$ inside
 
 ## 1-Click Cloud Self-Hosting
 
-Because KasaOS packages Next.js 15, Prisma, and single-file SQLite into one self-contained container on port `3100`, it runs effortlessly on a `$4–$6/mo` VPS or PaaS with zero external Postgres/Redis clusters to maintain.
+Because Aurex packages Next.js 15, Prisma, and single-file SQLite into one self-contained container on port `3100`, it runs effortlessly on a `$4–$6/mo` VPS or PaaS with zero external Postgres/Redis clusters to maintain.
 
 ### 1. Coolify (`coolify-compose.yml`)
 
-KasaOS ships with a native Coolify Compose template (`coolify-compose.yml`) pre-wired with automatic 64-char secret generation and healthchecks:
+Aurex ships with a native Coolify Compose template (`coolify-compose.yml`) pre-wired with automatic 64-char secret generation and healthchecks:
 
 1. In Coolify, click **+ New Resource** → **Public Repository** (or **Docker Compose**).
 2. Enter `https://github.com/samanboss44-wq/kasa-os` and set **Docker Compose Location** to `/coolify-compose.yml`.
@@ -188,7 +188,7 @@ KasaOS ships with a native Coolify Compose template (`coolify-compose.yml`) pre-
 
 ### 2. Railway (`railway.json`)
 
-KasaOS includes `railway.json` for zero-config Dockerfile builds and `/launch` health verification:
+Aurex includes `railway.json` for zero-config Dockerfile builds and `/launch` health verification:
 
 1. In Railway, click **New Project** → **Deploy from GitHub repo** → select your `kasa-os` fork/repository.
 2. Right-click the deployed service → **Attach Volume** → set Mount Path to **`/app/data`** (persists `/app/data/kasa.db` across redeploys).
@@ -218,7 +218,7 @@ See [`.env.example`](./.env.example) for a ready-to-copy template:
 | :--- | :--- | :--- |
 | `DATABASE_URL` | `file:./kasa.db` | SQLite database path (`file:/app/data/kasa.db` inside Docker). |
 | `KASA_AUTH_SECRET` | *Required in prod* | HMAC-SHA256 secret signing `kasa_session` auth cookies. |
-| `KASA_LICENSE_SECRET` | *Maintainer secret* | HMAC-SHA256 secret verifying/minting offline `KASA-PRO-*` & `KASA-AGENCY-*` keys. |
+| `KASA_LICENSE_SECRET` | *Maintainer secret* | HMAC-SHA256 secret verifying/minting offline `AUREX-PRO-*` & `AUREX-AGENCY-*` keys (backwards-compatible with `KASA-*`). |
 | `KASA_DEMO_MODE` | `false` (Docker) | When `"true"`, runs as a zero-signup public sandbox and auto-resets SQLite every 60 minutes. |
 | `KASA_AUTH_STRICT` | `false` | When `"true"`, enforces authenticated `kasa_session` cookies on all non-public routes. |
 | `NEXT_PUBLIC_CHECKOUT_PRO_URL` | `""` | Merchant-of-Record checkout URL for the `$199` Pro Lifetime tier. |
@@ -231,18 +231,18 @@ See [`.env.example`](./.env.example) for a ready-to-copy template:
 
 ## Open-Core Licensing & Commercial Editions
 
-KasaOS follows a transparent **Open-Core MIT** model: the entire POS, `Ctrl+K` OmniBar, Outflows/Partner Draws engine, 14-account double-entry ledger, and 4-locale RTL/LTR stack in this repository are **MIT-licensed** ([`LICENSE`](./LICENSE)) with 1-click JSON export and zero vendor lock-in.
+Aurex follows a transparent **Open-Core MIT** model: the entire POS, `Ctrl+K` OmniBar, Outflows/Partner Draws engine, 14-account double-entry ledger, and 4-locale RTL/LTR stack in this repository are **MIT-licensed** ([`LICENSE`](./LICENSE)) with 1-click JSON export and zero vendor lock-in.
 
-Organizations and IT integrators who want turnkey commercial white-labeling and signed audit artifacts can activate an offline cryptographic license key (`KASA-PRO-...` or `KASA-AGENCY-...`) inside **`/settings`**—with **zero phone-home telemetry** required.
+Organizations and IT integrators who want turnkey commercial white-labeling and signed audit artifacts can activate an offline cryptographic license key (`AUREX-PRO-...` or `AUREX-AGENCY-...`) inside **`/settings`**—with **zero phone-home telemetry** required.
 
-| Feature / Right | **Community** (Open-Core) | **Pro Self-Hosted** *(Most Popular)* | **Agency & Integrator** | **KasaOS Cloud** |
+| Feature / Right | **Community** (Open-Core) | **Pro Self-Hosted** *(Most Popular)* | **Agency & Integrator** | **Aurex Cloud** |
 | :--- | :---: | :---: | :---: | :---: |
 | **Pricing** | **`$0` Forever** (MIT) | **`$199` One-Time** (Lifetime) | **`$599` One-Time** (Lifetime) | **`$24 / mo`** (`$228/yr`) |
 | **Workspaces & Staff Seats** | 1 Workspace · Unlimited Seats | 1 Business · Unlimited Seats | **Up to 10 Client Businesses** | 1 Managed Workspace · Unlimited Seats |
 | **Flow POS, `Ctrl+K` & 14-Account Ledger** | ✅ Included | ✅ Included | ✅ Included | ✅ Included |
 | **Outflows, Auto-Stock Purchases & Partner Draws** | ✅ Included | ✅ Included | ✅ Included | ✅ Included |
 | **4-Locale `LTR/RTL` (`EN · FA · AR · ES`) & 5 Currencies** | ✅ Included | ✅ Included | ✅ Included | ✅ Included |
-| **Public Client Invoice Portal (`/p/[token]`)** | *Powered by KasaOS* badge | **White-Label** (Custom Brand, No Badge) | **Full White-Label** across 10 Clients | **Custom Domain** (`pay.brand.com`) |
+| **Public Client Invoice Portal (`/p/[token]`)** | *Powered by Aurex · Kasa* badge | **White-Label** (Custom Brand, No Badge) | **Full White-Label** across 10 Clients | **Custom Domain** (`pay.brand.com`) |
 | **Signed `SHA-256` Fiscal Audit Certificate (`.json`)** | Live Hash Verifier in UI | **Signed Downloadable Audit Certificate** | **Signed Certificates for All Clients** | **Signed Certificates + 7-Yr Archive** |
 | **CSV Migrator (Square / QuickBooks / Zoho) & 5 Packs** | Starter Presets & Preview | **Unlimited Batch CSV Migrations** | **Unlimited Multi-Client Migrations** | **Unlimited + Concierge Onboarding** |
 | **Hosting, SSL & Daily Encrypted Backups** | Self-Hosted (`Docker`) | Self-Hosted (`Docker` / `Coolify`) | Self-Hosted / Client VPS | **Fully Managed Zero-Ops Cloud** |

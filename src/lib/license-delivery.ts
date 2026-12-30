@@ -16,7 +16,7 @@ export interface LicenseEmailDeliveryResult {
 }
 
 const RESEND_EMAILS_ENDPOINT = "https://api.resend.com/emails";
-const DEFAULT_FROM_EMAIL = "KasaOS Licenses <licenses@kasaos.dev>";
+const DEFAULT_FROM_EMAIL = "Aurex Licenses <licenses@kasaos.dev>";
 
 function escapeHtml(value: string): string {
   return value
@@ -34,17 +34,19 @@ function buildLicenseEmailContent(
   const { email, orgName, tier, licenseKey } = params;
   const tierLabel = tier === "AGENCY" ? "Agency" : "Pro";
   const workspaceLimitLabel =
-    tier === "AGENCY" ? "Unlimited / Multi-Client Workspaces" : "Up to 3 Workspaces";
+    tier === "AGENCY"
+      ? "Unlimited / Multi-Client Workspaces"
+      : "Up to 3 Workspaces";
   const normalizedBaseUrl = publicAppUrl?.replace(/\/+$/, "");
   const activationPath = "/settings#license";
   const activationTarget = normalizedBaseUrl
     ? `${normalizedBaseUrl}${activationPath}`
     : activationPath;
 
-  const subject = `Your KasaOS ${tierLabel} License Key — ${orgName}`;
+  const subject = `Your Aurex ${tierLabel} License Key — ${orgName}`;
 
   const text = [
-    `KasaOS ${tierLabel} License Issued`,
+    `Aurex ${tierLabel} License Issued (by Kasa — https://kasaos.space)`,
     `========================================`,
     ``,
     `Licensed Organization: ${orgName}`,
@@ -55,8 +57,8 @@ function buildLicenseEmailContent(
     `${licenseKey}`,
     ``,
     `How to Activate (100% Offline Verification):`,
-    `1. Open your KasaOS workspace at ${activationTarget} (Settings -> License).`,
-    `2. Paste your KASA-${tier}-* key into the License Key field.`,
+    `1. Open your Aurex workspace at ${activationTarget} (Settings -> License).`,
+    `2. Paste your AUREX-${tier}-* key into the License Key field.`,
     `3. Click "Activate License" to unlock ${tierLabel} capabilities immediately.`,
     ``,
     `Keep this email for your records. Your key is self-verifying via HMAC-SHA256 and requires zero external phone-home servers.`,
@@ -82,17 +84,17 @@ function buildLicenseEmailContent(
       <tr>
         <td style="padding:28px 32px;border-bottom:1px solid #27272a;">
           <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#10b981;font-weight:600;margin-bottom:8px;">
-            KasaOS Commercial Fulfillment
+            Aurex by Kasa &bull; Commercial Fulfillment
           </div>
           <h1 style="margin:0;font-size:22px;line-height:1.35;color:#ffffff;font-weight:600;">
-            Your KasaOS ${safeTierLabel} License Key
+            Your Aurex ${safeTierLabel} License Key
           </h1>
         </td>
       </tr>
       <tr>
         <td style="padding:28px 32px;">
           <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#d4d4d8;">
-            Thank you for supporting KasaOS. Below is your offline HMAC-SHA256 cryptographic license key for <strong style="color:#ffffff;">${safeOrg}</strong> (<span style="color:#a1a1aa;">${safeEmail}</span>).
+            Thank you for choosing Aurex. Below is your offline HMAC-SHA256 cryptographic license key for <strong style="color:#ffffff;">${safeOrg}</strong> (<span style="color:#a1a1aa;">${safeEmail}</span>).
           </p>
 
           <div style="margin:0 0 24px;padding:16px;background-color:#09090b;border:1px solid #27272a;border-radius:8px;">
@@ -109,7 +111,7 @@ function buildLicenseEmailContent(
             </tr>
             <tr>
               <td style="padding:8px 0;font-size:13px;color:#a1a1aa;border-bottom:1px solid #27272a;">Edition</td>
-              <td style="padding:8px 0;font-size:13px;color:#ffffff;text-align:right;border-bottom:1px solid #27272a;">KasaOS ${safeTierLabel} (${safeTier})</td>
+              <td style="padding:8px 0;font-size:13px;color:#ffffff;text-align:right;border-bottom:1px solid #27272a;">Aurex ${safeTierLabel} (${safeTier})</td>
             </tr>
             <tr>
               <td style="padding:8px 0;font-size:13px;color:#a1a1aa;">Capabilities</td>
@@ -121,7 +123,7 @@ function buildLicenseEmailContent(
             Activation Steps
           </h2>
           <ol style="margin:0 0 24px;padding-left:20px;font-size:14px;line-height:1.7;color:#d4d4d8;">
-            <li>Open <code style="color:#f4f4f5;">${safeActivationTarget}</code> in your KasaOS deployment.</li>
+            <li>Open <code style="color:#f4f4f5;">${safeActivationTarget}</code> in your Aurex deployment.</li>
             <li>Paste the license key above into the <strong style="color:#ffffff;">License Key</strong> input.</li>
             <li>Click <strong style="color:#ffffff;">Activate License</strong> to unlock ${safeTierLabel} features immediately.</li>
           </ol>
@@ -137,7 +139,7 @@ function buildLicenseEmailContent(
           }
 
           <p style="margin:0;font-size:12px;line-height:1.6;color:#71717a;">
-            Keep this email for your records. KasaOS verifies license keys locally via offline cryptography with zero external telemetry or phone-home checks.
+            Keep this email for your records. Aurex (built by Kasa &mdash; <a href="https://kasaos.space" style="color:#10b981;text-decoration:none;">kasaos.space</a>) verifies license keys locally via offline cryptography with zero external telemetry or phone-home checks.
           </p>
         </td>
       </tr>

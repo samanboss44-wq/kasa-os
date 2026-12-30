@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     const baseUrl = configuredBaseUrl || new URL(request.url).origin;
 
     const orderId = ["kasa", tier, rawEmail, safeOrg, Date.now()].join("|");
-    const description = `KasaOS ${tier} License`;
+    const description = `Aurex ${tier} License`;
     const callbackUrl = `${baseUrl}/api/webhooks/license`;
     const returnUrl = `${baseUrl}/settings#license`;
 

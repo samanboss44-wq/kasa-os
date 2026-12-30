@@ -55,13 +55,13 @@ function issueLicenseKey({ tier, email, orgName, issuedAt, secret }) {
   const signingSecret =
     secret || process.env.KASA_LICENSE_SECRET || DEFAULT_LICENSE_SECRET;
   const sigHex16 = createHmac("sha256", signingSecret)
-    .update(`KASA-${normalizedTier}-${payloadB64Url}`, "utf8")
+    .update(`AUREX-${normalizedTier}-${payloadB64Url}`, "utf8")
     .digest("hex")
     .slice(0, 16)
     .toLowerCase();
 
   return {
-    key: `KASA-${normalizedTier}-${payloadB64Url}-${sigHex16}`,
+    key: `AUREX-${normalizedTier}-${payloadB64Url}-${sigHex16}`,
     tier: normalizedTier,
     email: cleanEmail,
     orgName: cleanOrg,
@@ -72,7 +72,7 @@ function issueLicenseKey({ tier, email, orgName, issuedAt, secret }) {
 function printUsage() {
   console.log(
     [
-      "KasaOS Offline Cryptographic License Generator (HMAC-SHA256)",
+      "Aurex (by Kasa) Offline Cryptographic License Generator (HMAC-SHA256)",
       "",
       "Usage:",
       '  node scripts/generate-license.mjs --tier PRO --email buyer@example.com --org "Studio"',
@@ -104,11 +104,19 @@ try {
   } else {
     console.log(`Tier      : ${result.tier}`);
     console.log(`Licensed  : ${result.orgName} (${result.email})`);
-    console.log(`Secret    : ${result.usingDefaultDevSecret ? "DEFAULT DEV SECRET (set KASA_LICENSE_SECRET for prod)" : "Custom / KASA_LICENSE_SECRET"}`);
+    console.log(
+      `Secret    : ${
+        result.usingDefaultDevSecret
+          ? "DEFAULT DEV SECRET (set KASA_LICENSE_SECRET for prod)"
+          : "Custom / KASA_LICENSE_SECRET"
+      }`
+    );
     console.log(`License   : ${result.key}`);
   }
 } catch (err) {
-  console.error(`Error: ${err instanceof Error ? err.message : String(err)}\n`);
+  console.error(
+    `Error: ${err instanceof Error ? err.message : String(err)}\n`
+  );
   printUsage();
   process.exit(1);
 }
