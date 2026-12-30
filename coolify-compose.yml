@@ -1,7 +1,7 @@
 # documentation: https://github.com/samanboss44-wq/kasa-os
-# slogan: Open-Core POS, Client Invoice Portal & Double-Entry Accounting OS
+# slogan: Aurex (by Kasa) — Open-Core POS, Client Invoice Portal & Double-Entry Accounting OS
 # category: finance
-# tags: pos,accounting,invoicing,erp,fintech,sqlite,double-entry,rtl
+# tags: aurex,pos,accounting,invoicing,erp,fintech,sqlite,double-entry,rtl
 # port: 3100
 
 services:
@@ -44,7 +44,7 @@ services:
       - KASA_SALES_TELEGRAM_URL=${KASA_SALES_TELEGRAM_URL:-}
       - KASA_SALES_EMAIL=${KASA_SALES_EMAIL:-}
       - RESEND_API_KEY=${RESEND_API_KEY:-}
-      - KASA_LICENSE_FROM_EMAIL=${KASA_LICENSE_FROM_EMAIL:-KasaOS Licenses <licenses@kasaos.dev>}
+      - KASA_LICENSE_FROM_EMAIL=${KASA_LICENSE_FROM_EMAIL:-Aurex Licenses <licenses@kasaos.space>}
     volumes:
       - kasa-data:/app/data
     healthcheck:

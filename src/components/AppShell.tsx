@@ -194,6 +194,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isStandaloneRoute =
     pathname.startsWith("/p/") ||
     pathname.startsWith("/launch") ||
+    pathname === "/compare" ||
+    pathname.startsWith("/compare/") ||
     pathname === "/login" ||
     pathname.startsWith("/login/");
 

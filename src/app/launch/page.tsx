@@ -1866,6 +1866,18 @@ export default function LaunchPage() {
             </a>
           </div>
           <div className="flex flex-wrap items-center gap-4 font-medium">
+            <Link
+              href="/compare"
+              className="text-kasa-accent hover:text-kasa-fg"
+            >
+              {locale === "fa"
+                ? "مقایسه‌ها و راهنمای مهاجرت (/compare)"
+                : locale === "ar"
+                ? "المقارنات وأدلة الترحيل (/compare)"
+                : locale === "es"
+                ? "Comparativas y Guías de Migración (/compare)"
+                : "Comparisons & Migration Guides (/compare)"}
+            </Link>
             <Link href="/" className="hover:text-kasa-fg">
               Overview (/)
             </Link>

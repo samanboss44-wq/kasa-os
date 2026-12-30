@@ -2,7 +2,7 @@
   "name": "kasa-os",
   "version": "1.0.0",
   "private": true,
-  "description": "KasaOS — Open-Core International POS, Invoicing & Double-Entry Accounting Platform",
+  "description": "Aurex (by Kasa) — Open-Core POS, Client Invoice Portal & Double-Entry General Ledger",
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "dev": "next dev -p 3100",
