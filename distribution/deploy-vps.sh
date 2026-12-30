@@ -3,13 +3,13 @@
 # KasaOS v1.0 — 1-Command Ubuntu / Debian VPS Installer (Demo & Production)
 #
 # Usage A — Fresh VPS (auto-launches Caddy on 80/443 with Let's Encrypt SSL):
-#   DOMAIN=kasaos.space MODE=demo \
+#   DOMAIN=app.kasaos.space MODE=demo \
 #     USDT_TRC20="TYourTronTrc20Address..." \
 #     USDT_EVM="0xYourPolygonArbitrumBscAddress..." \
 #     bash deploy-vps.sh
 #
 # Usage B — Shared Multi-Site VPS (ports 80/443 already used by Nginx/Caddy):
-#   DOMAIN=kasaos.space MODE=demo EXISTING_PROXY=true PORT=3100 \
+#   DOMAIN=app.kasaos.space MODE=demo EXISTING_PROXY=true PORT=3100 \
 #     USDT_TRC20="TYourTronTrc20Address..." \
 #     USDT_EVM="0xYourPolygonArbitrumBscAddress..." \
 #     bash deploy-vps.sh
@@ -26,11 +26,11 @@ RAW_HOST_PORT="${PORT:-}"
 usage() {
   cat <<'EOF'
 Usage:
-  DOMAIN=kasaos.space MODE=demo|prod [EXISTING_PROXY=true|false] [PORT=3100] \
+  DOMAIN=app.kasaos.space MODE=demo|prod [EXISTING_PROXY=true|false] [PORT=3100] \
     [USDT_TRC20=T...] [USDT_EVM=0x...] bash deploy-vps.sh
 
 Required environment variables:
-  DOMAIN          Public DNS hostname pointing to this VPS (e.g. kasaos.space)
+  DOMAIN          Public DNS hostname pointing to this VPS (e.g. app.kasaos.space)
 
 Optional environment variables:
   MODE            "demo" (auto-resets SQLite every 60m, open sandbox) or "prod" (persistent + strict auth). Default: demo

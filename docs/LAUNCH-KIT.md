@@ -2,7 +2,7 @@
 
 Ready-to-publish English copy for launching and distributing **KasaOS** across high-signal technical, founder, and SMB channels with **zero ad spend** and **zero sales calls**.
 
-> **Official Production URLs:** Primary CTAs point directly to `https://kasaos.space/launch` (interactive `Ctrl+K` sandbox + ROI calculator), `https://kasaos.space/p/kasa-pub-inv-1003` (live public client invoice portal), and `https://github.com/samanboss44-wq/kasa-os` with **no signup wall**.
+> **Official Production URLs:** Primary CTAs point directly to `https://app.kasaos.space/launch` (interactive `Ctrl+K` sandbox + ROI calculator), `https://app.kasaos.space/p/kasa-pub-inv-1003` (live public client invoice portal), and `https://github.com/samanboss44-wq/kasa-os` with **no signup wall**.
 
 ---
 
@@ -21,8 +21,8 @@ Hi HN,
 
 I built KasaOS because almost every small shop, studio, and bilingual trading business I worked with was stuck in the same split-brain trap: paying $95–$190/mo for a fast register (like Square Plus) bolted onto an accounting suite (like QuickBooks Online) via brittle sync connectors—only to watch partial returns, proportional order discounts, and VAT drift out of balance at month-end.
 
-Live zero-signup sandbox: https://kasaos.space/launch
-Live client invoice portal example: https://kasaos.space/p/kasa-pub-inv-1003
+Live zero-signup sandbox: https://app.kasaos.space/launch
+Live client invoice portal example: https://app.kasaos.space/p/kasa-pub-inv-1003
 Repo (Docker + Next.js 15 + Prisma + SQLite): https://github.com/samanboss44-wq/kasa-os
 
 What makes it technically different from typical POS or invoicing CRUD apps:
@@ -57,7 +57,7 @@ I’d especially love feedback from accountants, retail operators, and anyone wh
 
 ## 2. Product Hunt Launch Kit
 
-*Schedule for `12:01 AM PST` Tuesday or Wednesday. Direct the main product link to `https://kasaos.space/launch`.*
+*Schedule for `12:01 AM PST` Tuesday or Wednesday. Direct the main product link to `https://app.kasaos.space/launch`.*
 
 ### Core Listing Fields
 - **Product Name:** `KasaOS`
@@ -85,7 +85,7 @@ If you run a café, studio, repair lab, agency, or retail shop, you know the pai
 We built **KasaOS** so you never have to choose between checkout speed and accounting truth.
 
 ⚡ **Try the 10-Second Challenge (No signup required):**
-1. Open **https://kasaos.space/launch**
+1. Open **https://app.kasaos.space/launch**
 2. Type `+ 2x Pour Over, 1x Notebook @Sarah -10% #card` directly into the hero OmniBar (or press `Ctrl+K` / `⌘K` inside the live app).
 3. Flip the top-bar toggle from **Operator Lens** (which shows your real *Safe-to-Spend Cash* after setting aside collected sales tax) to **Accountant Lens** (to inspect the live `Dr === Cr` Trial Balance, perpetual COGS, and SHA-256 cryptographic hash chain).
 
@@ -156,7 +156,7 @@ volumes:
   kasa_data:
 ```
 
-- **Live sandbox (no login required, resets periodically):** https://kasaos.space/launch
+- **Live sandbox (no login required, resets periodically):** https://app.kasaos.space/launch
 - **GitHub Repository:** https://github.com/samanboss44-wq/kasa-os
 
 Happy to take feature requests—especially around Coolify/Unraid templates, additional local VAT presets, or hardware barcode/printer workflows!
@@ -184,7 +184,7 @@ We built **KasaOS** to solve two specific headaches:
 1. **"How much cash can I actually spend today?"** — Our default *Operator Lens* automatically subtracts collected Sales Tax Payable and Customer Credits from your liquid cash/bank balance so you see your real **Safe-to-Spend Cash** in plain English. When your bookkeeper logs in, they flip one switch to *Accountant Lens* and get a strict balanced Trial Balance, P&L, Balance Sheet, and Shift Z-Report.
 2. **No eternal $180/mo SaaS rent** — There’s a free open-core version you (or your IT guy) can host forever, a **$199 one-time lifetime license**, or a simple **$24/mo managed cloud** plan, plus a 1-click CSV importer for Square and QuickBooks items/customers.
 
-If anyone wants to poke around a live demo shop without entering an email address: https://kasaos.space/launch — would love honest feedback from café, retail, repair, or agency owners on what report you check most at closing time.
+If anyone wants to poke around a live demo shop without entering an email address: https://app.kasaos.space/launch — would love honest feedback from café, retail, repair, or agency owners on what report you check most at closing time.
 ```
 
 ---
@@ -205,7 +205,7 @@ If anyone wants to poke around a live demo shop without entering an email addres
 - **0:21–0:27 (Payoff 2):** Click `Operator` → `Accountant Lens` (`#6366f1` Indigo). Zoom onto the green **`Dr === Cr ✓`** banner and balanced journal lines (`1010 Bank`, `4000 Revenue`, `2100 Tax`, `5000 COGS`).
   - *On-Screen Text:* `And your General Ledger balanced itself automatically.`
 - **0:27–0:30 (CTA):** Show `/launch` URL + Docker badge.
-  - *On-Screen Text:* `KasaOS — Open-Core POS & Ledger. Try live (no login) → kasaos.space/launch`
+  - *On-Screen Text:* `KasaOS — Open-Core POS & Ledger. Try live (no login) → app.kasaos.space/launch`
 
 ---
 
@@ -220,7 +220,7 @@ If anyone wants to poke around a live demo shop without entering an email addres
 - **0:20–0:27 (Feature Sweep):** Quick 2-second cuts: Flow Register `/pos` → Public Client Portal `/p/kasa-pub-inv-1003` → `docker compose up -d`.
   - *On-Screen Text:* `POS + Client Payment Portal + Double-Entry Accounting.`
 - **0:27–0:30 (CTA):**
-  - *On-Screen Text:* `Calculate your savings live → kasaos.space/launch`
+  - *On-Screen Text:* `Calculate your savings live → app.kasaos.space/launch`
 
 ---
 
@@ -235,7 +235,7 @@ If anyone wants to poke around a live demo shop without entering an email addres
 - **0:20–0:27 (Moat 3 — SHA-256 Fiscal Seal):** Show `/onboarding` visual hash chain (`prevHash → hash`) and click **"Download Signed Fiscal Audit Certificate (.json)"**.
   - *On-Screen Text:* `Sealed with a tamper-evident SHA-256 cryptographic fiscal chain.`
 - **0:27–0:30 (CTA):**
-  - *On-Screen Text:* `Don't gamble with tax math. Run KasaOS free on Docker → kasaos.space`
+  - *On-Screen Text:* `Don't gamble with tax math. Run KasaOS free on Docker → app.kasaos.space`
 
 ---
 
@@ -250,7 +250,7 @@ If anyone wants to poke around a live demo shop without entering an email addres
 - **0:22–0:27 (Industry Preset):** Flash `/onboarding` → click **`MENA Retail & Wholesale (AED · VAT 5%)`** preset.
   - *On-Screen Text:* `Preloaded with regional VAT & industry catalogs.`
 - **0:27–0:30 (CTA):**
-  - *On-Screen Text:* `Test all 4 languages live → kasaos.space/launch`
+  - *On-Screen Text:* `Test all 4 languages live → app.kasaos.space/launch`
 
 ---
 
@@ -265,7 +265,7 @@ If anyone wants to poke around a live demo shop without entering an email addres
 - **0:22–0:27 (Accountant Handoff):** Toggle `Accountant Lens` on.
   - *On-Screen Text:* `Plain answers for you. Clean GAAP financial statements for your CPA.`
 - **0:27–0:30 (CTA):**
-  - *On-Screen Text:* `Start free or $24/mo Cloud → kasaos.space/launch`
+  - *On-Screen Text:* `Start free or $24/mo Cloud → app.kasaos.space/launch`
 
 ---
 

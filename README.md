@@ -5,11 +5,11 @@
 *Open-Core Point of Sale, Shareable Client Invoice Portals & Real-Time Double-Entry Accounting in a Single Container.*
 
 <p align="center">
-  <a href="https://kasaos.space/launch"><strong>🚀 Live Zero-Signup Sandbox (kasaos.space/launch)</strong></a>
+  <a href="https://app.kasaos.space/launch"><strong>🚀 Live Interactive Sandbox (app.kasaos.space/launch)</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://kasaos.space/p/kasa-pub-inv-1003"><strong>🧾 Sample Client Portal</strong></a>
+  <a href="https://app.kasaos.space/p/kasa-pub-inv-1003"><strong>🧾 Sample Client Portal</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://kasaos.space"><strong>🌐 Official Site (kasaos.space)</strong></a>
+  <a href="https://kasaos.space"><strong>✨ Designed &amp; Engineered by Saman Atelier (kasaos.space)</strong></a>
 </p>
 
 [![License: MIT Core](https://img.shields.io/badge/License-MIT_Open--Core-10b981.svg)](./LICENSE)

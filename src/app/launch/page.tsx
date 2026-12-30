@@ -874,6 +874,15 @@ export default function LaunchPage() {
     router.push("/pos");
   };
 
+  const atelierLabel =
+    locale === "fa"
+      ? "آتلیه سامان — پورتفولیو طراح و سازنده"
+      : locale === "ar"
+      ? "أتيليه سامان — معرض المعماري والمصمم"
+      : locale === "es"
+      ? "Saman Atelier — Portafolio del Creador"
+      : "Saman Atelier — Creator Portfolio";
+
   return (
     <div className="min-h-screen bg-kasa-canvas text-kasa-fg selection:bg-kasa-accent/20 selection:text-kasa-accent">
       {/* Subtle Ambient Top Grid Glow */}
@@ -926,6 +935,16 @@ export default function LaunchPage() {
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>{copy.navMigrate}</span>
               </Link>
+              <a
+                href="https://kasaos.space"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-kasa-border bg-kasa-panel/80 px-2.5 py-1 text-[11px] font-semibold text-kasa-fg transition hover:border-kasa-accent/45 hover:text-kasa-accent"
+              >
+                <Sparkles className="h-3 w-3 text-kasa-accent" />
+                <span>{atelierLabel}</span>
+                <ExternalLink className="h-2.5 w-2.5 opacity-70" />
+              </a>
             </nav>
           </div>
 
@@ -1833,7 +1852,19 @@ export default function LaunchPage() {
       {/* Clean Footer */}
       <footer className="border-t border-kasa-border bg-kasa-surface/60 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-kasa-muted sm:flex-row sm:px-6">
-          <p>{copy.footerTagline}</p>
+          <div className="flex flex-col items-center gap-2 sm:items-start">
+            <p>{copy.footerTagline}</p>
+            <a
+              href="https://kasaos.space"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-kasa-accent/30 bg-kasa-accent-soft px-3 py-1 text-[11px] font-semibold text-kasa-accent transition hover:border-kasa-accent"
+            >
+              <Sparkles className="h-3 w-3" />
+              <span>{atelierLabel}</span>
+              <ExternalLink className="h-3 w-3 opacity-80" />
+            </a>
+          </div>
           <div className="flex flex-wrap items-center gap-4 font-medium">
             <Link href="/" className="hover:text-kasa-fg">
               Overview (/)

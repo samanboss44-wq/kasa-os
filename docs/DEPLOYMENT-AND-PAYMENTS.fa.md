@@ -133,7 +133,7 @@ KASA_LICENSE_SECRET="کلید-خصوصی-شما" node scripts/generate-license.m
 
 ### ۱. پیش‌نیاز DNS
 
-یک رکورد `A` در پنل دامنهٔ خود (مثلاً `kasaos.space` برای دموی رسمی یا `pos.yourbusiness.com` برای فروشگاه) بسازید و آن را به آدرس `IPv4` سرور مجازی اشاره دهید (حالت پروکسی نارنجی `Cloudflare` را روی `DNS Only` بگذارید یا در صورت فعال بودن پروکسی، حالت `SSL/TLS` را روی `Full (Strict)` قرار دهید تا `Caddy` گواهی رسمی `Let's Encrypt` را صادر کند).
+یک رکورد `A` در پنل دامنهٔ خود بسازید و آن را به آدرس `IPv4` سرور مجازی اشاره دهید (در معماری رسمی، دامنهٔ ریشهٔ `kasaos.space` میزبان پورتفولیوی اصلی «آتلیه سامان» و زیردامنهٔ `app.kasaos.space` میزبان زندهٔ برنامه و دموی `KasaOS` است؛ حالت پروکسی نارنجی `Cloudflare` را روی `DNS Only` بگذارید یا در صورت فعال بودن پروکسی، حالت `SSL/TLS` را روی `Full (Strict)` قرار دهید تا `Caddy` یا `Nginx` گواهی رسمی `Let's Encrypt` را صادر کند).
 
 ### ۲. اجرای دستور تک‌خطی (دموی عمومی یا نصب عملیاتی فروشگاه)
 
@@ -144,7 +144,7 @@ KASA_LICENSE_SECRET="کلید-خصوصی-شما" node scripts/generate-license.m
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/samanboss44-wq/kasa-os/main/distribution/deploy-vps.sh
 
-DOMAIN="kasaos.space" \
+DOMAIN="app.kasaos.space" \
 MODE="demo" \
 USDT_TRC20="TYourSafePalTronAddress..." \
 USDT_EVM="0xYourSafePalEvmAddress..." \
@@ -170,7 +170,7 @@ bash deploy-vps.sh
 اگر روی سرور مجازی شما از قبل ۱ یا ۲ دامنهٔ دیگر روی درگاه‌های `80` و `443` (با `Nginx`، `Caddy` یا پنل دیگر) فعال است، متغیر `EXISTING_PROXY="true"` را اضافه کنید (اسکریپت حتی در صورت جا افتادن این متغیر نیز به محض تشخیص اشغال بودن درگاه `80` یا `443` با `ss -tulpn` / `lsof`، به‌صورت خودکار وارد این حالت محافظتی می‌شود تا سایت‌های فعلی سرور ۱۰۰٪ دست‌نخورده بمانند):
 
 ```bash
-DOMAIN="kasaos.space" \
+DOMAIN="app.kasaos.space" \
 MODE="demo" \
 EXISTING_PROXY="true" \
 PORT="3100" \
